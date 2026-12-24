@@ -3,490 +3,252 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Madhu Prasad R — AI &amp; ML Engineer | Computer Vision &amp; ML Systems</title>
-  <meta name="description" content="Portfolio of Madhu Prasad R — AI & ML Engineer specializing in Edge Computer Vision (YOLO26, ONNX Distillation), Ridership Forecasting, GenAI Security (DPDP), Multi-Cloud FinOps & Medical AI." />
+  <title>Madhu Prasad R — AI &amp; ML Engineer | Pre-Final Year B.E. (AI &amp; ML)</title>
+  <meta name="description" content="Portfolio of Madhu Prasad R — Pre-final-year B.E. AI & ML Student (BIET Davanagere) open to onsite internships. Production projects in Edge Computer Vision, Forecasting, GenAI Security & Multi-Cloud MLOps." />
   <meta property="og:title" content="Madhu Prasad R — AI & ML Engineer" />
-  <meta property="og:description" content="Edge Computer Vision, Ridership Forecasting, Enterprise GenAI Privacy & Multi-Cloud MLOps Systems." />
+  <meta property="og:description" content="Pre-final-year AI & ML undergraduate open to onsite internships. Building end-to-end computer vision, forecasting, GenAI security, and clinical AI software." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  <div class="ambient-grid" aria-hidden="true"></div>
 
-  <!-- Floating Obsidian Pill Navbar -->
-  <header class="site-header">
-    <nav class="nav-pill" id="nav-pill" aria-label="Primary navigation">
-      <a href="#top" class="brand-mark">Madhu <span>Prasad</span></a>
-      <div class="nav-links">
-        <a href="#work">Work</a>
+  <!-- Sticky Light Frosted Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Madhu Prasad R</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
         <a href="#about">About</a>
-        <a href="#stack">Stack</a>
-        <a href="#research">Research</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/madhuprasadr1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub &#8599;</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Let's Talk</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu">&#9776;</button>
       </div>
-      <div class="nav-cta-group">
-        <a href="#contact" class="btn-pill">Let's talk <span>&#8599;</span></a>
-        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">&#9776;</button>
-      </div>
-    </nav>
+    </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-    <button class="close-drawer" id="close-drawer" aria-label="Close menu">&times;</button>
-    <a href="#work" class="drawer-link">Work</a>
+    <button class="close-drawer" id="close-drawer" aria-label="Close navigation menu">&times;</button>
+    <a href="#projects" class="drawer-link">Projects</a>
     <a href="#about" class="drawer-link">About</a>
-    <a href="#stack" class="drawer-link">Stack</a>
-    <a href="#research" class="drawer-link">Research</a>
-    <a href="#contact" class="drawer-link">Let's talk &#8599;</a>
+    <a href="#skills" class="drawer-link">Skills</a>
+    <a href="#education" class="drawer-link">Education</a>
+    <a href="#contact" class="drawer-link">Contact</a>
   </div>
 
-  <!-- =======================================================================
-       01 / PRESENCE — HERO FOLD
-       ======================================================================= -->
   <main id="top">
-    <section class="hero-section">
-      <div class="hero-top-meta">
-        <div class="hero-tag-left">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span class="mono-label">AI &amp; ML ENGINEER &middot; CV SYSTEMS &middot; BUILDER.</span>
+    <!-- =====================================================================
+         HERO SECTION (White Theme + Clean Studio Headshot Transition)
+         ===================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="availability-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Pre-Final Year B.E. (AI &amp; ML) &middot; Open to Onsite Internships</span>
+          </div>
+
+          <h1 class="hero-title">Madhu Prasad R</h1>
+          <p class="hero-role">AI &amp; Machine Learning Engineer &middot; Computer Vision &amp; ML Systems</p>
+
+          <p class="hero-summary">
+            Pre-final-year Artificial Intelligence &amp; Machine Learning student at
+            <strong>BIET, Davanagere</strong> (CGPA 8.03/10). I build end-to-end ML products—from
+            curating noisy datasets and distilling ONNX edge models to production FastAPI backends,
+            React dashboards, and verified automated test suites.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary">Explore Projects &amp; Demos &#8595;</a>
+            <a href="#contact" class="btn btn-secondary">Contact for Internships &rarr;</a>
+            <a href="https://www.linkedin.com/in/madhu-prasad-r-8339a5359" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn &#8599;</a>
+          </div>
+
+          <div class="hero-meta-bar">
+            <span><strong>Location:</strong> Davanagere, Karnataka (Open to Relocation / Onsite)</span>
+            <span><strong>Primary:</strong> madhuprasadr1@gmail.com</span>
+            <span><strong>Phone:</strong> +91 63609 78532</span>
+          </div>
         </div>
-        <div class="mono-label">BASED IN INDIA &middot; DAVANAGERE</div>
-      </div>
 
-      <aside class="hero-rail-left" aria-hidden="true">
-        <span class="mono-label accent">01 / PRESENCE</span>
-        <span class="plus">+</span>
-        <div class="hero-rail-pillars mono-label">
-          <span>COMPUTER VISION</span>
-          <span>FORECASTING</span>
-          <span>PRODUCTION MLOPS</span>
+        <div class="portrait-stage" id="portrait-stage">
+          <div class="portrait-card" id="portrait-card">
+            <div class="portrait-img-wrap">
+              <img
+                src="assets/madhu-portrait.jpg"
+                id="portrait-img"
+                class="portrait-img"
+                alt="Studio headshot of Madhu Prasad R — AI and Machine Learning Engineer"
+              />
+              <div class="portrait-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="portrait-caption">
+              <div>
+                <div class="portrait-caption-name">Madhu Prasad R</div>
+                <div class="portrait-caption-sub">BIET Davanagere &middot; Batch 2024&ndash;2028</div>
+              </div>
+              <span class="portrait-badge-chip">ONSITE READY</span>
+            </div>
+          </div>
         </div>
-      </aside>
-
-      <div class="hero-stage">
-        <div class="portrait-frame" id="portrait-frame">
-          <img src="assets/madhu-portrait.jpg" id="hero-portrait" alt="Monochrome halftone portrait of Madhu Prasad R with warm amber rim lighting" />
-          <canvas class="portrait-canvas" id="hero-particles" aria-hidden="true"></canvas>
-        </div>
-
-        <p class="mono-label hero-eyebrow">A SYSTEMS PERSPECTIVE ON MACHINE INTELLIGENCE</p>
-        <h1 class="hero-name">Madhu <em>Prasad R</em></h1>
-
-        <p class="hero-tagline">
-          I build edge computer vision pipelines, temporal forecasting engines,
-          and privacy-hardened AI systems that hold up under real workloads.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#work" class="btn-pill">Explore my work <span>&#8595;</span></a>
-          <a href="#contact" class="link-underline">Start a conversation <span>&#8599;</span></a>
-        </div>
-      </div>
-
-      <div class="hero-bottom-meta">
-        <a href="#impact" class="scroll-cue mono-label">SCROLL TO DISCOVER <span>&#8595;</span></a>
-        <span class="mono-label">BIET AI &amp; ML (2024&ndash;2028) &middot; CGPA 8.03/10</span>
-        <a href="https://github.com/madhuprasadr1" target="_blank" rel="noopener noreferrer" class="mono-label">GITHUB / MADHUPRASADR1 &#8599;</a>
       </div>
     </section>
 
-    <!-- =======================================================================
-         02 / IMPACT METRICS STRIP
-         ======================================================================= -->
-    <section class="impact-section" id="impact" aria-label="Quantified Engineering Impact">
+    <!-- =====================================================================
+         VERIFIED METRICS BENCHMARK STRIP
+         ===================================================================== -->
+    <section class="metrics-band" aria-label="Measured Engineering Benchmarks">
       <div class="container" style="padding-left:0; padding-right:0; max-width:100%;">
-        <div class="impact-grid">
-          <div class="impact-cell reveal">
-            <div class="impact-number">92.6<span>%</span></div>
-            <p class="impact-desc">YOLO26s mAP@50 on unseen station CCTV feeds (11.2 ms median edge latency)</p>
+        <div class="metrics-grid">
+          <div class="metric-item reveal">
+            <div class="metric-value">92.6<span>%</span></div>
+            <p class="metric-label">YOLO26s mAP@50 on Metro CCTV test feeds (11.2 ms p50 edge latency)</p>
           </div>
-          <div class="impact-cell reveal">
-            <div class="impact-number">7.23<span>&times;</span></div>
-            <p class="impact-desc">Distilled ResNet-18 student speedup over FIDTM HRNet-W48 with exact ONNX parity</p>
+          <div class="metric-item reveal">
+            <div class="metric-value">7.23<span>&times;</span></div>
+            <p class="metric-label">Knowledge-distilled ResNet-18 speedup over FIDTM HRNet-W48 (exact ONNX parity)</p>
           </div>
-          <div class="impact-cell reveal">
-            <div class="impact-number">0.978<span>6</span></div>
-            <p class="impact-desc">LightGBM R&sup2; across 83 Bengaluru Namma Metro stations (+70.7% gain vs. persistence)</p>
+          <div class="metric-item reveal">
+            <div class="metric-value">0.978<span>6</span></div>
+            <p class="metric-label">LightGBM R&sup2; across 83 Bengaluru Metro stations (+70.7% gain vs. persistence)</p>
           </div>
-          <div class="impact-cell impact-footer-cell reveal">
-            <span class="mono-label">THE WORK.<br />THE MEASURED BENCHMARKS.</span>
-            <a href="#work" class="link-underline" style="width:fit-content;">View 6 flagship systems <span>&#8599;</span></a>
+          <div class="metric-item reveal">
+            <div class="metric-value">125<span>+</span></div>
+            <p class="metric-label">Passing unit &amp; integration tests across 6 shipped full-stack AI platforms</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =======================================================================
-         03 / WORK — SELECTED SYSTEMS
-         ======================================================================= -->
-    <section class="section-block" id="work">
+    <!-- =====================================================================
+         PROJECTS SHOWCASE (ALL REPOSITORY SCREENSHOTS & DEMO VIDEOS)
+         ===================================================================== -->
+    <section class="section" id="projects">
       <div class="container">
-        <div class="section-header-row reveal">
+        <div class="section-head reveal">
           <div>
-            <span class="mono-label accent">02 / SELECTED WORK</span>
-            <h2 class="section-title">Production AI &amp; <em>Engineering Systems</em></h2>
+            <span class="eyebrow">Featured Engineering Work</span>
+            <h2 class="section-title">Selected Projects &amp; Live System Demos</h2>
           </div>
-          <p class="section-kicker">
-            Every repository is benchmarked end-to-end—from cleaned dataset curation and model distillation to FastAPI services and automated test suites.
+          <p class="section-subtitle">
+            Browse real system screenshots and recorded demo videos from all six GitHub repositories. Click arrows or expand any card to inspect full architectures.
           </p>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Filter projects by engineering domain">
-          <button class="filter-btn active" data-filter="all">All Systems (6)</button>
-          <button class="filter-btn" data-filter="cv">Computer Vision</button>
-          <button class="filter-btn" data-filter="forecast-cloud">Forecasting &amp; Cloud</button>
-          <button class="filter-btn" data-filter="genai-med">GenAI &amp; Medical AI</button>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-pill active" data-filter="all">All Projects (6)</button>
+          <button class="filter-pill" data-filter="cv">Computer Vision</button>
+          <button class="filter-pill" data-filter="forecast-cloud">Forecasting &amp; Cloud</button>
+          <button class="filter-pill" data-filter="genai-med">GenAI &amp; Medical AI</button>
         </div>
 
         <div class="projects-grid" id="projects-grid">
-          <!-- Featured Card 01: Metro Sarathi -->
-          <article class="project-card featured reveal" data-category="cv forecast-cloud">
-            <div>
-              <div class="project-meta-row">
-                <span class="project-badge">01 &middot; EDGE VISION &amp; FORECASTING &middot; BAIPRJ506</span>
-                <span class="mono-label">DEC 2026</span>
-              </div>
-              <h3 class="project-title">Metro Sarathi &mdash; 12-Channel Crowd AI &amp; Anti-Herding Guidance</h3>
-              <p class="project-summary">
-                Privacy-preserving station analytics running YOLO26s detection alongside a distilled ResNet-18 density student (12.0 ms vs. 86.8 ms HRNet-W48) under an occlusion guard router and Ridge calibration. Coupled with an 83-station BMRCL LightGBM forecaster and softmax Effective Boarding Capacity control that eliminates greedy emptiest-coach herding.
-              </p>
+          <!-- Project cards and media carousels are dynamically rendered cleanly by app.js -->
+        </div>
+      </div>
+    </section>
 
-              <div class="project-metrics-strip">
-                <div>
-                  <div class="pm-val">92.62<span>%</span> mAP</div>
-                  <div class="pm-lbl">MetroStation test (n=468)</div>
-                </div>
-                <div>
-                  <div class="pm-val"><span>-</span>40.3<span>%</span> Gini</div>
-                  <div class="pm-lbl">0.0603 vs 0.1011 naive (30 seeds)</div>
-                </div>
-                <div>
-                  <div class="pm-val">31 / 31</div>
-                  <div class="pm-lbl">End-to-end automated tests pass</div>
-                </div>
-              </div>
+    <!-- =====================================================================
+         ABOUT & TECHNICAL SKILLS MATRIX
+         ===================================================================== -->
+    <section class="section section-subtle" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <span class="eyebrow">About Me</span>
+            <h2 class="section-title" style="margin-bottom:1.15rem;">Turning complex models into reliable software.</h2>
+            <p>
+              I am <strong>Madhu Prasad R</strong>, a pre-final-year B.E. Artificial Intelligence &amp; Machine Learning undergraduate at <strong>Bapuji Institute of Engineering and Technology (BIET), Davanagere</strong> (2024&ndash;2028, CGPA 8.03/10).
+            </p>
+            <p>
+              My engineering work spans data-centric computer vision, model distillation for low-latency edge runtimes, time-series forecasting, DPDP privacy enforcement around LLMs, multi-cloud cost automation, and medical image segmentation. I prioritize clean architecture, verifiable quantitative evaluation, and complete UI/API delivery over standalone notebooks.
+            </p>
 
-              <div class="tag-row" style="margin-bottom:1.15rem;">
-                <span class="tag">PyTorch</span>
-                <span class="tag">YOLO26s</span>
-                <span class="tag">ONNX Runtime</span>
-                <span class="tag">LightGBM</span>
-                <span class="tag">FastAPI / WS</span>
-                <span class="tag">SQLite WAL</span>
-              </div>
+            <div class="internship-callout">
+              <strong>Availability &amp; Target Roles:</strong> Currently in my <strong>pre-final year (2024&ndash;2028)</strong> and actively <strong>open to onsite internships</strong> (as well as full-time AI/ML Engineering, Computer Vision, Applied AI, and Full-Stack ML roles across India).
+            </div>
+          </div>
 
-              <div class="card-actions">
-                <button class="btn-pill btn-pill-accent open-case" data-project="metro">Architecture &amp; Benchmarks &rarr;</button>
-                <div style="display:flex; gap:1rem; align-items:center;">
-                  <a href="docs/Metro_Sarathi_IEEE_Paper.pdf" target="_blank" rel="noopener" class="link-underline">IEEE Paper PDF &#8599;</a>
-                  <a href="https://github.com/madhuprasadr1/MINI-PROJECT-METRO-SARATHI" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub &#8599;</a>
-                </div>
-              </div>
-            </div>
+          <div id="skills" class="skills-card reveal">
+            <span class="eyebrow">Technical Stack</span>
+            <h3 style="font-size:1.35rem; font-weight:700; margin-bottom:1rem;">Core Technologies &amp; Frameworks</h3>
 
-            <div class="featured-visual-box">
-              <img src="assets/metro-sarathi-ablation.jpg" alt="Metro Sarathi 2x2 visual comparison of YOLO26s CrowdHuman vs MetroStation and ResNet-18 DensityStudent heatmaps" loading="lazy" />
-              <div class="featured-visual-cap">LIVE ABLATION &middot; COACHSIDE OCCLUSION (22 CROWDHUMAN BOXES &amp; STUDENT DENSITY MASS)</div>
-            </div>
-          </article>
-
-          <!-- Card 02: Pothole Segmentation -->
-          <article class="project-card reveal" data-category="cv">
-            <div>
-              <div class="project-meta-row">
-                <span class="project-badge">02 &middot; SEGMENTATION &amp; 3D GIS</span>
-                <span class="mono-label">DEC 2026</span>
-              </div>
-              <h3 class="project-title">Pothole Segmentation, Depth Severity &amp; 3D Geo-Map</h3>
-              <p class="project-summary">
-                Multi-weather YOLO26s-seg + BoT-SORT optical-flow pipeline with RealSense D415 3D depth distilled into RGB YOLO26s-cls severity grading, pinhole geo-projection, and a PyDeck 3D repair dispatch console.
-              </p>
-              <div class="project-metrics-strip">
-                <div>
-                  <div class="pm-val">0.845 / 0.841</div>
-                  <div class="pm-lbl">Box / Mask mAP@50 (36.2 FPS)</div>
-                </div>
-                <div>
-                  <div class="pm-val">96.37<span>%</span></div>
-                  <div class="pm-lbl">Within-1-tier severity (3.7mm RMSE)</div>
-                </div>
-                <div>
-                  <div class="pm-val">74.6<span>%</span> merge</div>
-                  <div class="pm-lbl">5m SQLite deduplication (31/31 tests)</div>
-                </div>
-              </div>
-              <div class="tag-row">
-                <span class="tag">YOLO26s-seg</span>
-                <span class="tag">BoT-SORT</span>
-                <span class="tag">OpenCV</span>
-                <span class="tag">PyDeck 3D</span>
-                <span class="tag">SQLite</span>
-              </div>
-            </div>
-            <div class="card-actions">
-              <button class="btn-pill open-case" data-project="pothole">Benchmarks &rarr;</button>
-              <a href="https://github.com/madhuprasadr1/Pothole-segmentation-and-prioritization" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub &#8599;</a>
-            </div>
-          </article>
-
-          <!-- Card 03: Privacy Gateway AI -->
-          <article class="project-card reveal" data-category="genai-med">
-            <div>
-              <div class="project-meta-row">
-                <span class="project-badge">03 &middot; GENAI SECURITY &amp; FULL-STACK</span>
-                <span class="mono-label">NOV 2026</span>
-              </div>
-              <h3 class="project-title">Privacy Gateway AI &mdash; DPDP LLM Compliance Control Plane</h3>
-              <p class="project-summary">
-                Eight-stage PII compliance proxy (Detect &rarr; Mask &rarr; Verify &rarr; Forward &rarr; Inspect &rarr; Restore &rarr; Audit) with Indic/Hinglish entity recognition, Verhoeff/Mod-36/PAN/Luhn checks, AES-256-GCM Redis token vaulting, and HMAC-SHA256 outbound gates.
-              </p>
-              <div class="project-metrics-strip">
-                <div>
-                  <div class="pm-val">8-Stage</div>
-                  <div class="pm-lbl">Zero raw-PII LLM egress gate</div>
-                </div>
-                <div>
-                  <div class="pm-val">AES-256-GCM</div>
-                  <div class="pm-lbl">Redis vault + 3 token modes</div>
-                </div>
-                <div>
-                  <div class="pm-val">6-Role RBAC</div>
-                  <div class="pm-lbl">JWT + bcrypt &amp; forged-token block</div>
-                </div>
-              </div>
-              <div class="tag-row">
-                <span class="tag">FastAPI</span>
-                <span class="tag">React + TS</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">Redis</span>
-                <span class="tag">Presidio / spaCy</span>
-                <span class="tag">Docker</span>
-              </div>
-            </div>
-            <div class="card-actions">
-              <button class="btn-pill open-case" data-project="dpdp">Architecture &rarr;</button>
-              <a href="https://github.com/madhuprasadr1/DPDP-Compliance-Generative-AI-Gateway" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub &#8599;</a>
-            </div>
-          </article>
-
-          <!-- Card 04: NeuroSwarmOpti -->
-          <article class="project-card reveal" data-category="forecast-cloud">
-            <div>
-              <div class="project-meta-row">
-                <span class="project-badge">04 &middot; MULTI-CLOUD FINOPS &amp; MLOPS</span>
-                <span class="mono-label">OCT 2026</span>
-              </div>
-              <h3 class="project-title">NeuroSwarmOpti &mdash; Autonomous Cloud Cost Intelligence</h3>
-              <p class="project-summary">
-                Unified telemetry and automated optimization engine across AWS, Azure, and GCP combining CloudWatch/Monitor ingestion, live STS execution, EBS gp2&rarr;gp3 tuning, 10-minute auto-rollback on CPU spikes, and multi-model ML forecasting.
-              </p>
-              <div class="project-metrics-strip">
-                <div>
-                  <div class="pm-val">99.67<span>%</span> Acc</div>
-                  <div class="pm-lbl">LightGBM right-sizing (0.9967 F1)</div>
-                </div>
-                <div>
-                  <div class="pm-val">0.8416 AUC</div>
-                  <div class="pm-lbl">Isolation Forest (n=55,514)</div>
-                </div>
-                <div>
-                  <div class="pm-val">R&sup2; 0.93 / PPO</div>
-                  <div class="pm-lbl">Spend forecast + 29/29 pytest</div>
-                </div>
-              </div>
-              <div class="tag-row">
-                <span class="tag">LightGBM</span>
-                <span class="tag">PyTorch + PPO</span>
-                <span class="tag">AWS / Azure / GCP</span>
-                <span class="tag">SQS / PubSub</span>
-                <span class="tag">FastAPI</span>
-              </div>
-            </div>
-            <div class="card-actions">
-              <button class="btn-pill open-case" data-project="neuro">Benchmarks &rarr;</button>
-              <a href="https://github.com/madhuprasadr1/NeuroSwarmOpti-AI-Powered-Cloud-Cost-Resource-Intelligence" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub &#8599;</a>
-            </div>
-          </article>
-
-          <!-- Card 05: DrishtiSetu -->
-          <article class="project-card reveal" data-category="genai-med cv">
-            <div>
-              <div class="project-meta-row">
-                <span class="project-badge">05 &middot; HEALTHCARE AI &middot; SIH PROJECT</span>
-                <span class="mono-label">AUG&ndash;OCT 2026</span>
-              </div>
-              <h3 class="project-title">DrishtiSetu &mdash; Explainable Offline Diabetic Retinopathy AI</h3>
-              <p class="project-summary">
-                16-module offline MATLAB &amp; Simulink primary-care screening suite uniting ResNet-50 5-level ICDR grading, Lesion/Vessel U-Nets, temperature scaling (T=2.1414), OOD/entropy gating, Grad-CAM explainability, and 3D retinal vascular modeling.
-              </p>
-              <div class="project-metrics-strip">
-                <div>
-                  <div class="pm-val">16 Modules</div>
-                  <div class="pm-lbl">Offline PHC clinic &amp; Simulink</div>
-                </div>
-                <div>
-                  <div class="pm-val">T = 2.1414</div>
-                  <div class="pm-lbl">Temperature calibration + OOD gate</div>
-                </div>
-                <div>
-                  <div class="pm-val">36 / 36</div>
-                  <div class="pm-lbl">Schema &amp; model regression tests</div>
-                </div>
-              </div>
-              <div class="tag-row">
+            <div class="skill-group">
+              <div class="skill-label">Languages</div>
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">SQL</span>
                 <span class="tag">MATLAB</span>
-                <span class="tag">Simulink</span>
-                <span class="tag">ResNet-50</span>
-                <span class="tag">U-Net</span>
+                <span class="tag">C</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-label">AI &amp; Computer Vision</div>
+              <div class="tag-list">
+                <span class="tag">PyTorch</span>
+                <span class="tag">TensorFlow</span>
+                <span class="tag">Ultralytics YOLO26</span>
+                <span class="tag">ONNX Runtime</span>
+                <span class="tag">OpenCV</span>
+                <span class="tag">BoT-SORT</span>
+                <span class="tag">3D U-Net</span>
                 <span class="tag">Grad-CAM</span>
               </div>
             </div>
-            <div class="card-actions">
-              <button class="btn-pill open-case" data-project="drishti">System Details &rarr;</button>
-              <a href="https://github.com/madhuprasadr1/DrishtiSetu-SIH" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub &#8599;</a>
-            </div>
-          </article>
 
-          <!-- Card 06: Brain Tumour MRI -->
-          <article class="project-card reveal" data-category="genai-med cv">
-            <div>
-              <div class="project-meta-row">
-                <span class="project-badge">06 &middot; MEDICAL 3D DEEP LEARNING</span>
-                <span class="mono-label">JUL 2026</span>
-              </div>
-              <h3 class="project-title">Brain Tumour MRI Enhancement &amp; 3D U-Net (BraTS)</h3>
-              <p class="project-summary">
-                Volumetric 4-class TensorFlow 3D U-Net (Dice + sparse cross-entropy) over FLAIR, T1ce, and T2 NIfTI volumes featuring percentile clipping, per-slice CLAHE normalization, resumable checkpoints, and 3D Slicer / ITK-SNAP diagnostic exports.
-              </p>
-              <div class="project-metrics-strip">
-                <div>
-                  <div class="pm-val">4-Class 3D</div>
-                  <div class="pm-lbl">Dice + Sparse CE volumetric net</div>
-                </div>
-                <div>
-                  <div class="pm-val">3 Modalities</div>
-                  <div class="pm-lbl">FLAIR, T1ce, T2 NIfTI fusion</div>
-                </div>
-                <div>
-                  <div class="pm-val">3D Slicer</div>
-                  <div class="pm-lbl">Full-res clinical NIfTI exports</div>
-                </div>
-              </div>
-              <div class="tag-row">
-                <span class="tag">TensorFlow</span>
-                <span class="tag">3D U-Net</span>
-                <span class="tag">NIfTI</span>
-                <span class="tag">OpenCV CLAHE</span>
-                <span class="tag">ITK-SNAP</span>
+            <div class="skill-group">
+              <div class="skill-label">ML &amp; Forecasting</div>
+              <div class="tag-list">
+                <span class="tag">LightGBM</span>
+                <span class="tag">scikit-learn</span>
+                <span class="tag">HistGradientBoosting</span>
+                <span class="tag">Isolation Forest</span>
+                <span class="tag">Ridge Calibration</span>
+                <span class="tag">PPO RL</span>
               </div>
             </div>
-            <div class="card-actions">
-              <button class="btn-pill open-case" data-project="brats">Pipeline Spec &rarr;</button>
-              <a href="https://github.com/madhuprasadr1/Brain-Tumour-MRI-Enhancement-3D-Segmentation" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub &#8599;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- =======================================================================
-         04 / ABOUT & TECHNICAL STACK MATRIX
-         ======================================================================= -->
-    <section class="section-block" id="about">
-      <div class="container">
-        <div class="about-split">
-          <div class="reveal">
-            <span class="mono-label accent">03 / ABOUT &amp; ENGINEERING PHILOSOPHY</span>
-            <h2 class="about-lead">I care about models that <em>survive messy inputs</em>, not just clean notebooks.</h2>
-            <p class="about-body">
-              I'm Madhu Prasad R, a pre-final-year B.E. Artificial Intelligence &amp; Machine Learning undergraduate at Bapuji Institute of Engineering and Technology (BIET), Davanagere. My work focuses on turning brittle deep-learning prototypes into measurable, low-latency software systems.
-            </p>
-            <p class="about-body">
-              Across transportation, cloud infrastructure, enterprise GenAI security, and medical diagnostics, I take full ownership of the lifecycle—curating and re-annotating noisy datasets, distilling heavy teachers for edge ONNX execution, writing typed FastAPI/React interfaces, and backing every invariant with repeatable unit tests.
-            </p>
-
-            <div class="edu-highlight">
-              <div>
-                <div class="mono-label accent">EDUCATION &middot; 2024&ndash;2028</div>
-                <div style="font-weight:600; font-size:1rem; margin-top:0.2rem;">Bapuji Institute of Engineering &amp; Technology (BIET)</div>
-                <div style="color:var(--text-muted); font-size:0.86rem;">B.E. in Artificial Intelligence &amp; Machine Learning &middot; Davanagere, Karnataka</div>
-              </div>
-              <div style="text-align:right;">
-                <div class="impact-number" style="font-size:2rem;">8.03<span>/10</span></div>
-                <div class="mono-label">CGPA</div>
+            <div class="skill-group">
+              <div class="skill-label">GenAI &amp; Security</div>
+              <div class="tag-list">
+                <span class="tag">RAG</span>
+                <span class="tag">Gemini / OpenAI / SLMs</span>
+                <span class="tag">Microsoft Presidio</span>
+                <span class="tag">spaCy NER</span>
+                <span class="tag">RapidOCR</span>
+                <span class="tag">AES-256-GCM</span>
+                <span class="tag">RBAC / JWT</span>
               </div>
             </div>
-          </div>
 
-          <div id="stack" class="reveal">
-            <span class="mono-label accent">04 / TECHNICAL STACK MATRIX</span>
-            <h3 style="font-family:var(--font-serif); font-size:2rem; font-weight:400; margin:0.65rem 0 1.4rem;">Tools Across the ML Stack</h3>
-
-            <div class="stack-list">
-              <div class="stack-row">
-                <div class="stack-cat">Languages</div>
-                <div class="tag-row">
-                  <span class="tag">Python</span>
-                  <span class="tag">TypeScript</span>
-                  <span class="tag">JavaScript</span>
-                  <span class="tag">SQL</span>
-                  <span class="tag">MATLAB</span>
-                  <span class="tag">C</span>
-                </div>
-              </div>
-              <div class="stack-row">
-                <div class="stack-cat">Vision &amp; Deep AI</div>
-                <div class="tag-row">
-                  <span class="tag">PyTorch</span>
-                  <span class="tag">TensorFlow</span>
-                  <span class="tag">Ultralytics YOLO26</span>
-                  <span class="tag">ONNX Runtime</span>
-                  <span class="tag">OpenCV</span>
-                  <span class="tag">BoT-SORT</span>
-                  <span class="tag">3D U-Net</span>
-                  <span class="tag">Grad-CAM</span>
-                </div>
-              </div>
-              <div class="stack-row">
-                <div class="stack-cat">Forecast &amp; ML</div>
-                <div class="tag-row">
-                  <span class="tag">LightGBM</span>
-                  <span class="tag">scikit-learn</span>
-                  <span class="tag">HistGradientBoosting</span>
-                  <span class="tag">Isolation Forest</span>
-                  <span class="tag">Ridge Calibration</span>
-                  <span class="tag">PPO RL</span>
-                </div>
-              </div>
-              <div class="stack-row">
-                <div class="stack-cat">GenAI &amp; Security</div>
-                <div class="tag-row">
-                  <span class="tag">RAG</span>
-                  <span class="tag">Gemini / OpenAI / SLMs</span>
-                  <span class="tag">Microsoft Presidio</span>
-                  <span class="tag">spaCy NER</span>
-                  <span class="tag">RapidOCR</span>
-                  <span class="tag">AES-256-GCM</span>
-                  <span class="tag">RBAC</span>
-                </div>
-              </div>
-              <div class="stack-row">
-                <div class="stack-cat">Systems &amp; Cloud</div>
-                <div class="tag-row">
-                  <span class="tag">FastAPI</span>
-                  <span class="tag">WebSockets</span>
-                  <span class="tag">React / Vite</span>
-                  <span class="tag">PostgreSQL / Redis</span>
-                  <span class="tag">SQLite / PyDeck</span>
-                  <span class="tag">AWS / Azure / GCP</span>
-                  <span class="tag">Docker</span>
-                  <span class="tag">Pytest / Simulink</span>
-                </div>
+            <div class="skill-group">
+              <div class="skill-label">Backend, Web &amp; Cloud</div>
+              <div class="tag-list">
+                <span class="tag">FastAPI</span>
+                <span class="tag">REST / WebSockets</span>
+                <span class="tag">React / Vite / Tailwind</span>
+                <span class="tag">PostgreSQL / Redis / SQLite</span>
+                <span class="tag">PyDeck 3D</span>
+                <span class="tag">AWS / Azure / GCP</span>
+                <span class="tag">Docker / Pytest</span>
               </div>
             </div>
           </div>
@@ -494,132 +256,133 @@
       </div>
     </section>
 
-    <!-- =======================================================================
-         05 / RESEARCH, PUBLICATIONS & HACKATHONS
-         ======================================================================= -->
-    <section class="section-block" id="research">
+    <!-- =====================================================================
+         EDUCATION, HACKATHONS & LEADERSHIP (NO RESEARCH PAPER SECTION)
+         ===================================================================== -->
+    <section class="section" id="education">
       <div class="container">
-        <div class="section-header-row reveal">
+        <div class="section-head reveal">
           <div>
-            <span class="mono-label accent">05 / RESEARCH &amp; RECOGNITION</span>
-            <h2 class="section-title">Publications, <em>IEEE</em> &amp; Hackathons</h2>
+            <span class="eyebrow">Background &amp; Credentials</span>
+            <h2 class="section-title">Education, Hackathons &amp; Activities</h2>
           </div>
-          <p class="section-kicker">
-            Translating applied engineering problems into peer-aligned research manuscripts and rapid 24&ndash;48 hour hackathon prototypes.
-          </p>
         </div>
 
-        <div class="research-grid">
-          <div class="paper-feature reveal">
-            <div>
-              <span class="mono-label accent">IEEE CONFERENCE MANUSCRIPT &middot; 9 PAGES &middot; 19 CITATIONS</span>
-              <h3 class="paper-title" style="margin:0.75rem 0;">Metro Sarathi: A Privacy-Preserving Edge Vision, Ridership Forecasting, and Anti-Herding Coach Guidance Architecture for Urban Rail Transit</h3>
-              <p class="project-summary">
-                Presents the complete formalization and empirical benchmark evaluation across 14,090 curated CrowdHuman frames (90.49% mAP@50), MetroStation CCTV scenes (92.62% mAP@50; 0.582 MAE on gates; 1.482 MAE student on occluded stairs), 5-checkpoint FIDTM comparison, FP32 ONNX count parity (2.046 MAE), 83-station BMRCL LightGBM demand forecasts (R&sup2;=0.9786), and 72-sweep anti-herding boarding control.
-              </p>
+        <div class="credentials-grid">
+          <div class="credential-card reveal">
+            <span class="eyebrow">Academic Degree</span>
+            <div class="edu-header">
+              <div>
+                <h3 style="font-size:1.18rem; font-weight:700;">Bapuji Institute of Engineering &amp; Technology (BIET)</h3>
+                <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.2rem;">B.E. in Artificial Intelligence &amp; Machine Learning</p>
+                <p style="color:var(--text-muted); font-size:0.84rem; margin-top:0.15rem;">Davangere, Karnataka &middot; 2024 &ndash; 2028 (Pre-Final Year)</p>
+              </div>
+              <div class="cgpa-badge">CGPA 8.03 / 10</div>
             </div>
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding-top:1rem; border-top:1px solid var(--border-strong);">
-              <span class="mono-label">BIET DEPT. OF AI &amp; ML &middot; BAIPRJ506 &middot; USN 4BD24AI074</span>
-              <a href="docs/Metro_Sarathi_IEEE_Paper.pdf" target="_blank" rel="noopener" class="btn-pill btn-pill-accent">Read Full IEEE PDF &#8599;</a>
+
+            <div class="milestone-list">
+              <div class="milestone-row">
+                <div class="milestone-title">Relevant Engineering Focus</div>
+                <div class="milestone-desc">Deep Learning, Computer Vision, Edge Model Compression, Time-Series Forecasting, Distributed Cloud Systems, Database Management &amp; Software Verification.</div>
+              </div>
+              <div class="milestone-row">
+                <div class="milestone-title">Technical Memberships</div>
+                <div class="milestone-desc">IEEE Student Member (healthcare AI &amp; telemedicine technical workshops) and Active Member at BIET <em>Hail Jarvis</em> &amp; <em>EDC Cell</em>.</div>
+              </div>
             </div>
           </div>
 
-          <div class="timeline-card reveal">
-            <span class="mono-label accent">MILESTONES &amp; ACTIVITIES</span>
-
-            <div class="milestone-item">
-              <div class="milestone-title">Finalist &mdash; Smart Horizon 48-Hour International Hackathon</div>
-              <div class="milestone-sub">Bengaluru &middot; Sep 2026 &middot; Built rapid end-to-end applied AI prototype under 48-hour evaluation constraints.</div>
-            </div>
-
-            <div class="milestone-item">
-              <div class="milestone-title">Competitor &mdash; Medhadristi 24-Hr AI &amp; Yugma TechFest 2.0</div>
-              <div class="milestone-sub">Shivamogga &middot; Jul 2026 &middot; Competed in national-level 24-hour AI and rapid software engineering sprints.</div>
-            </div>
-
-            <div class="milestone-item">
-              <div class="milestone-title">IEEE Student Member</div>
-              <div class="milestone-sub">Technical workshops and rural telemedicine research around automated diabetic retinopathy screening.</div>
-            </div>
-
-            <div class="milestone-item">
-              <div class="milestone-title">Active Member &mdash; Hail Jarvis &amp; EDC Cell</div>
-              <div class="milestone-sub">BIET Davanagere &middot; Peer AI engineering, technical community building, and entrepreneurship initiatives.</div>
+          <div class="credential-card reveal">
+            <span class="eyebrow">Competitions &amp; Hackathons</span>
+            <div class="milestone-list" style="margin-top:0.4rem;">
+              <div class="milestone-row">
+                <div class="milestone-title">Finalist &mdash; Smart Horizon 48-Hour International Hackathon</div>
+                <div class="milestone-desc">Bengaluru &middot; Sep 2026 &middot; Rapidly engineered and pitched a live full-stack applied AI solution during a 48-hour final sprint.</div>
+              </div>
+              <div class="milestone-row">
+                <div class="milestone-title">Competitor &mdash; Medhadristi 24-Hour AI National Hackathon</div>
+                <div class="milestone-desc">Jul 2026 &middot; Delivered an end-to-end automated computer vision pipeline under strict 24-hour national judging criteria.</div>
+              </div>
+              <div class="milestone-row">
+                <div class="milestone-title">Competitor &mdash; Yugma TechFest 2.0</div>
+                <div class="milestone-desc">Shivamogga &middot; Jul 2026 &middot; Built and demonstrated functional ML prototypes cleanly in front of technical panels.</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =======================================================================
-         06 / CONNECT
-         ======================================================================= -->
-    <section class="section-block" id="contact">
+    <!-- =====================================================================
+         CONTACT SECTION
+         ===================================================================== -->
+    <section class="section section-subtle" id="contact">
       <div class="container">
         <div class="contact-grid">
           <div class="reveal">
-            <span class="mono-label accent">06 / START A CONVERSATION</span>
-            <h2 class="section-title" style="margin-bottom:1rem;">Let's build intelligent <em>production software</em>.</h2>
-            <p class="about-body">
-              Open to AI/ML Engineering internships, Computer Vision &amp; Applied AI roles, full-stack ML collaborations, and research conversations. Reach out directly via email or phone.
+            <span class="eyebrow">Get In Touch</span>
+            <h2 class="section-title" style="margin-bottom:0.85rem;">Open to Onsite Internships &amp; AI/ML Roles</h2>
+            <p style="color:var(--text-secondary); font-size:0.96rem; line-height:1.68;">
+              Currently in my pre-final year and actively seeking onsite internship opportunities across Computer Vision, Machine Learning, GenAI Engineering, or Full-Stack AI Systems. Feel free to email or call directly.
             </p>
 
             <div class="contact-cards">
-              <div class="contact-item">
+              <div class="contact-row">
                 <div>
-                  <div class="mono-label accent">PRIMARY EMAIL</div>
-                  <a href="mailto:madhuprasadr1@gmail.com" class="contact-val">madhuprasadr1@gmail.com</a>
+                  <div class="eyebrow" style="margin-bottom:0.15rem;">Primary Email</div>
+                  <a href="mailto:madhuprasadr1@gmail.com" class="contact-value">madhuprasadr1@gmail.com</a>
                 </div>
-                <button class="copy-chip" data-copy="madhuprasadr1@gmail.com">Copy</button>
+                <button class="copy-btn" data-copy="madhuprasadr1@gmail.com">Copy</button>
               </div>
 
-              <div class="contact-item">
+              <div class="contact-row">
                 <div>
-                  <div class="mono-label">ALTERNATE EMAIL</div>
-                  <a href="mailto:madhuprasadrdvg4@gmail.com" class="contact-val">madhuprasadrdvg4@gmail.com</a>
+                  <div class="eyebrow" style="margin-bottom:0.15rem; color:var(--text-muted);">Alternate Email</div>
+                  <a href="mailto:madhuprasadrdvg4@gmail.com" class="contact-value">madhuprasadrdvg4@gmail.com</a>
                 </div>
-                <button class="copy-chip" data-copy="madhuprasadrdvg4@gmail.com">Copy</button>
+                <button class="copy-btn" data-copy="madhuprasadrdvg4@gmail.com">Copy</button>
               </div>
 
-              <div class="contact-item">
+              <div class="contact-row">
                 <div>
-                  <div class="mono-label">PHONE / DIRECT</div>
-                  <a href="tel:+916360978532" class="contact-val">+91 63609 78532</a>
+                  <div class="eyebrow" style="margin-bottom:0.15rem; color:var(--text-muted);">Phone / WhatsApp</div>
+                  <a href="tel:+916360978532" class="contact-value">+91 63609 78532</a>
                 </div>
-                <button class="copy-chip" data-copy="+91 63609 78532">Copy</button>
+                <button class="copy-btn" data-copy="+91 63609 78532">Copy</button>
               </div>
 
-              <div class="contact-item">
+              <div class="contact-row">
                 <div>
-                  <div class="mono-label">PROFILES &amp; CODE</div>
-                  <div style="display:flex; gap:1.25rem; margin-top:0.2rem;">
-                    <a href="https://github.com/madhuprasadr1" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub &#8599;</a>
-                    <a href="https://www.linkedin.com/in/madhu-prasad-r-8339a5359" target="_blank" rel="noopener noreferrer" class="link-underline">LinkedIn &#8599;</a>
+                  <div class="eyebrow" style="margin-bottom:0.2rem; color:var(--text-muted);">Online Profiles</div>
+                  <div style="display:flex; gap:1rem; font-weight:600; font-size:0.92rem;">
+                    <a href="https://github.com/madhuprasadr1" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">GitHub &#8599;</a>
+                    <a href="https://www.linkedin.com/in/madhu-prasad-r-8339a5359" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">LinkedIn &#8599;</a>
                   </div>
                 </div>
-                <span class="mono-label">DAVANAGERE, IN</span>
+                <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted);">ONSITE / RELOCATE</span>
               </div>
             </div>
           </div>
 
-          <div class="composer-box reveal">
-            <span class="mono-label accent" style="display:block; margin-bottom:1.1rem;">DIRECT MESSAGE COMPOSER</span>
+          <div class="composer-card reveal">
+            <span class="eyebrow">Quick Message Composer</span>
+            <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:1.1rem;">Send an Internship or Project Inquiry</h3>
             <form id="contact-form">
-              <div class="form-field">
-                <label for="sender-name" class="mono-label">YOUR NAME / ORGANIZATION</label>
-                <input type="text" id="sender-name" placeholder="e.g. Ananya Rao — Applied AI Team" required />
+              <div class="field">
+                <label for="sender-name">Your Name / Team</label>
+                <input type="text" id="sender-name" placeholder="e.g. Rohan Kulkarni — Computer Vision Team" required />
               </div>
-              <div class="form-field">
-                <label for="sender-subject" class="mono-label">TOPIC / OPPORTUNITY</label>
-                <input type="text" id="sender-subject" placeholder="AI/ML Internship, Computer Vision Project, Collaboration..." required />
+              <div class="field">
+                <label for="sender-subject">Subject / Role</label>
+                <input type="text" id="sender-subject" placeholder="Onsite ML Internship Opportunity (2026/2027)" required />
               </div>
-              <div class="form-field">
-                <label for="sender-body" class="mono-label">MESSAGE</label>
-                <textarea id="sender-body" rows="4" placeholder="Share role details, project scope, or timeline..." required></textarea>
+              <div class="field">
+                <label for="sender-body">Message</label>
+                <textarea id="sender-body" rows="4" placeholder="Share role location, duration, or interview details..." required></textarea>
               </div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center;">
-                <button type="submit" class="btn-pill btn-pill-accent">Open Email Draft &#8599;</button>
-                <button type="button" id="copy-draft-btn" class="btn-pill">Copy Message Text</button>
+              <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+                <button type="submit" class="btn btn-primary">Compose Email &#8599;</button>
+                <button type="button" id="copy-draft-btn" class="btn btn-secondary">Copy Message</button>
               </div>
             </form>
           </div>
@@ -629,35 +392,35 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <span class="mono-label">&copy; 2026 MADHU PRASAD R &middot; B.E. AI &amp; ML (BIET DAVANAGERE)</span>
-        <span class="mono-label" id="ist-clock">DAVANAGERE, INDIA</span>
-        <a href="#top" class="mono-label">BACK TO TOP &uarr;</a>
-      </div>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Madhu Prasad R &middot; Pre-Final Year B.E. (AI &amp; ML), BIET Davanagere</span>
+      <span id="ist-clock" style="font-family:var(--font-mono); font-size:0.76rem;">DAVANAGERE, IN</span>
+      <a href="#top" style="font-weight:600; color:var(--primary);">Back to Top &uarr;</a>
     </div>
   </footer>
 
-  <!-- Motion Toggle Pill matching Reference UI -->
-  <button class="motion-toggle" id="motion-toggle" aria-pressed="true">
-    <span id="motion-icon">&#10074;&#10074;</span> <span id="motion-label">MOTION ON</span>
-  </button>
-
-  <!-- Project Architecture Modal -->
+  <!-- Case Study & Fullscreen Media Modal -->
   <div class="modal-backdrop" id="case-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-panel">
-      <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
-      <div class="mono-label accent" id="modal-kicker"></div>
-      <h3 class="section-title" id="modal-title" style="font-size:clamp(1.75rem, 3vw, 2.4rem); margin-bottom:0.85rem;"></h3>
-      <p class="project-summary" id="modal-overview"></p>
-      <div id="modal-image-slot" style="margin:1.25rem 0; display:none;">
-        <img id="modal-img" src="" alt="Project system architecture diagram" style="border-radius:10px; border:1px solid var(--border-strong); background:#fff; padding:0.5rem;" />
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <div>
+          <div class="eyebrow" id="modal-kicker" style="margin-bottom:0.25rem;"></div>
+          <h3 id="modal-title" style="font-size:clamp(1.3rem, 2.4vw, 1.75rem); font-weight:700; color:var(--text);"></h3>
+        </div>
+        <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
       </div>
-      <div class="mono-label accent" style="margin-top:1.25rem;">VERIFIED IMPLEMENTATION &amp; METRICS</div>
-      <ul class="modal-list" id="modal-bullets"></ul>
-      <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center; padding-top:1rem; border-top:1px solid var(--border);">
-        <a id="modal-repo" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-accent">Open GitHub Repository &#8599;</a>
-        <a id="modal-extra" href="#" target="_blank" rel="noopener" class="btn-pill" style="display:none;">Read IEEE Research PDF &#8599;</a>
+
+      <div class="modal-media-stage" id="modal-media-stage"></div>
+      <div class="modal-thumbs" id="modal-thumbs"></div>
+
+      <p id="modal-overview" style="color:var(--text-secondary); font-size:0.95rem; line-height:1.65;"></p>
+
+      <div class="eyebrow" style="margin-top:1.15rem; margin-bottom:0.2rem;">Key Engineering Highlights</div>
+      <ul class="modal-bullets" id="modal-bullets"></ul>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; padding-top:1rem; border-top:1px solid var(--border);">
+        <a id="modal-repo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open GitHub Repository &#8599;</a>
+        <a id="modal-video-ext" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" style="display:none;">Watch Full Demo Video &#8599;</a>
       </div>
     </div>
   </div>
