@@ -1,12 +1,12 @@
 # Madhu Prasad R — Portfolio Website
 
-Clean, white-background industry-standard portfolio for **Madhu Prasad R** (Pre-Final Year B.E. in AI & Machine Learning, BIET Davanagere — Open to Onsite Internships), ready for zero-config Vercel or GitHub Pages hosting.
+Obsidian editorial portfolio for **Madhu Prasad R** (Pre-Final Year B.E. in AI & Machine Learning, BIET Davanagere — Open to Onsite Internships), configured for instant Vercel or GitHub Pages hosting.
 
 ## Highlights
-- **Studio Hero Portrait & Smooth Curtain Transition:** Light-studio headshot paired with clip-path + scale unveil animation and pointer perspective depth.
-- **Complete Repository Media Showcase:** Real recorded demo videos (`Metro Sarathi`, `Pothole Segmentation`), interactive YouTube demo walkthrough (`DrishtiSetu`), and screenshots across all 6 flagship AI/ML repositories (`Metro Sarathi`, `Pothole Segmentation & 3D Map`, `Privacy Gateway AI`, `NeuroSwarmOpti`, `DrishtiSetu`, `Brain Tumour MRI 3D U-Net`).
-- **Fluid Crossfade Carousels & Lightbox Modal:** Pre-mounted crossfade slides with keyboard-accessible inspection modals and mobile drawer.
-- **Direct Recruiter Contact:** `madhuprasadr1@gmail.com`, `madhuprasadrdvg4@gmail.com`, `+91 63609 78532`, GitHub, LinkedIn, and direct email draft composer.
+- **Obsidian Halftone Identity:** Monochrome halftone + burnt-amber rim-lit portrait (`assets/madhu-portrait.jpg`) with smooth curtain unveil, rim aura, scroll parallax depth, and interactive `MOTION ON / OFF` toggle.
+- **Complete Repository Media & Demo Videos:** Real demo videos (`Metro Sarathi`, `Pothole Segmentation`), YouTube demo walkthrough (`DrishtiSetu`), and product screenshots across all 6 flagship AI/ML systems (`Metro Sarathi`, `Pothole Segmentation & 3D Map`, `Privacy Gateway AI`, `NeuroSwarmOpti`, `DrishtiSetu`, `Brain Tumour MRI 3D U-Net`).
+- **Fluid Crossfade Galleries:** Pre-mounted 550 ms optical crossfade slides + fullscreen inspection lightbox modal.
+- **Recruiter-Ready Contact Hub:** Highlighted pre-final year **Open to Onsite Internships** status alongside `madhuprasadr1@gmail.com`, `madhuprasadrdvg4@gmail.com`, `+91 63609 78532`, GitHub, LinkedIn, and direct email draft composer.
 
 ## Local Preview
 ```powershell

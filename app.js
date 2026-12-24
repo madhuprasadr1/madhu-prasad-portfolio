@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Madhu Prasad R — White Theme Portfolio Interactive Logic & Carousels
+   Madhu Prasad R — Obsidian Portfolio Interactive Controller & Crossfades
    ========================================================================== */
 
 const PROJECTS = [
@@ -12,8 +12,8 @@ const PROJECTS = [
     summary:
       "End-to-end edge transit analytics monitoring 12 CCTV feeds locally via YOLO26s detection, a distilled ResNet-18 density student (~12 ms vs. 86.8 ms HRNet-W48), Ridge calibration, an 83-station BMRCL LightGBM forecaster, and anti-herding softmax coach guidance.",
     kpis: [
-      { val: "92.62% mAP", lbl: "MetroStation CCTV (n=468)" },
-      { val: "-40.3% Gini", lbl: "Anti-herding (30 seeds)" },
+      { val: "92.62<span>%</span> mAP", lbl: "MetroStation CCTV (n=468)" },
+      { val: "<span>-</span>40.3<span>%</span> Gini", lbl: "Anti-herding (30 seeds)" },
       { val: "31 / 31 Pass", lbl: "Automated unit & API tests" }
     ],
     tags: ["Python", "PyTorch", "YOLO26s", "ONNX Runtime", "LightGBM", "FastAPI", "SQLite"],
@@ -23,32 +23,27 @@ const PROJECTS = [
         type: "video",
         src: "assets/projects/metro/demo.mp4",
         poster: "assets/projects/metro/studio_12ch.jpg",
-        caption: "Live Demo Video: 12-Channel Station UI, Counts & Route Planner",
-        dark: true
+        caption: "Live Demo Video: 12-Channel Station UI, Counts & Route Planner"
       },
       {
         type: "image",
         src: "assets/projects/metro/studio_12ch.jpg",
-        caption: "12-Channel Camera Studio (Platforms, Staircases, Coaches, Exits)",
-        dark: false
+        caption: "12-Channel Camera Studio (Platforms, Staircases, Coaches, Exits)"
       },
       {
         type: "image",
         src: "assets/projects/metro/coach_ablation.jpg",
-        caption: "2x2 Model Ablation: YOLO26s CrowdHuman vs. MetroStation & Student Heatmaps",
-        dark: true
+        caption: "2x2 Model Ablation: YOLO26s CrowdHuman vs. MetroStation & Student Heatmaps"
       },
       {
         type: "image",
         src: "assets/projects/metro/platform_board.jpg",
-        caption: "Arriving Train Platform Board & Distributed EBC Boarding Guidance",
-        dark: false
+        caption: "Arriving Train Platform Board & Distributed EBC Boarding Guidance"
       },
       {
         type: "image",
         src: "assets/projects/metro/passenger_guide.jpg",
-        caption: "BMRCL 83-Station Shortest-Path & Hourly Ridership Planner",
-        dark: false
+        caption: "BMRCL 83-Station Shortest-Path & Hourly Ridership Planner"
       }
     ],
     bullets: [
@@ -68,8 +63,8 @@ const PROJECTS = [
       "Multi-weather YOLO26s-seg + BoT-SORT optical-flow tracker with RealSense D415 depth-distilled YOLO26s-cls RGB severity grading, pinhole geo-projection, 5-meter SQLite deduplication, and interactive PyDeck 3D repair prioritization.",
     kpis: [
       { val: "0.845 / 0.841", lbl: "Box / Mask mAP@50 (36.2 FPS)" },
-      { val: "96.37%", lbl: "Within-1-tier severity accuracy" },
-      { val: "74.6% Merge", lbl: "5m spatial dedupe (31/31 tests)" }
+      { val: "96.37<span>%</span>", lbl: "Within-1-tier severity accuracy" },
+      { val: "74.6<span>%</span> Merge", lbl: "5m spatial dedupe (31/31 tests)" }
     ],
     tags: ["YOLO26s-seg", "BoT-SORT", "OpenCV", "PyDeck 3D", "SQLite", "FastAPI"],
     repo: "https://github.com/madhuprasadr1/Pothole-segmentation-and-prioritization",
@@ -78,26 +73,22 @@ const PROJECTS = [
         type: "video",
         src: "assets/projects/pothole/demo.mp4",
         poster: "assets/projects/pothole/studio_dashboard.jpg",
-        caption: "Live README Video: Real-Time Pothole Segmentation & Severity Tracking",
-        dark: true
+        caption: "Live README Video: Real-Time Pothole Segmentation & Severity Tracking"
       },
       {
         type: "image",
         src: "assets/projects/pothole/studio_dashboard.jpg",
-        caption: "White Frosted AI Studio: Drag-and-Drop Road Segmentation Output",
-        dark: false
+        caption: "AI Road Studio: Drag-and-Drop Segmentation & Severity Output"
       },
       {
         type: "image",
         src: "assets/projects/pothole/map_3d.jpg",
-        caption: "Live 3D PyDeck Repair Console with P1/P2/P3 Severity Fly-To",
-        dark: true
+        caption: "Live 3D PyDeck Repair Console with P1/P2/P3 Severity Fly-To"
       },
       {
         type: "image",
         src: "assets/projects/pothole/work_order.jpg",
-        caption: "Printable Municipal Maintenance Work-Order & GeoJSON Export",
-        dark: false
+        caption: "Printable Municipal Maintenance Work-Order & GeoJSON Export"
       }
     ],
     bullets: [
@@ -117,7 +108,7 @@ const PROJECTS = [
       "Eight-stage enterprise LLM PII compliance proxy (Detect → Mask → Verify → Forward → Inspect → Restore → Audit) combining Presidio/Indic NER, AES-256-GCM Redis token vaults, HMAC-SHA256 gates, and 6-role JWT/bcrypt RBAC.",
     kpis: [
       { val: "8-Stage Pipe", lbl: "Zero raw-PII outbound egress" },
-      { val: "AES-256-GCM", lbl: "Redis vault + 3 token formats" },
+      { val: "AES<span>-</span>256<span>-</span>GCM", lbl: "Redis vault + 3 token formats" },
       { val: "6-Role RBAC", lbl: "Forged-token block + audit" }
     ],
     tags: ["FastAPI", "React", "TypeScript", "PostgreSQL", "Redis", "Presidio", "Docker"],
@@ -126,14 +117,12 @@ const PROJECTS = [
       {
         type: "image",
         src: "assets/projects/dpdp/gateway_pipeline.jpg",
-        caption: "3-Pane Gateway Studio: PII Span Highlight, AES-GCM Vault & Restoration Trace",
-        dark: false
+        caption: "3-Pane Gateway Studio: PII Span Highlight, AES-GCM Vault & Restoration Trace"
       },
       {
         type: "image",
         src: "assets/projects/dpdp/governance_audit.jpg",
-        caption: "Purpose-Bound Role Restoration Matrix & Zero-PII Audit Log",
-        dark: false
+        caption: "Purpose-Bound Role Restoration Matrix & Zero-PII Audit Log"
       }
     ],
     bullets: [
@@ -152,7 +141,7 @@ const PROJECTS = [
     summary:
       "Multi-cloud cost & telemetry intelligence across AWS, Azure, and GCP combining CloudWatch/Monitor streams, LightGBM SKU right-sizing, Isolation Forest anomaly checks, Borg PyTorch resilience, PPO policies, and 10-min auto-rollback.",
     kpis: [
-      { val: "99.67% Acc", lbl: "LightGBM right-sizing (0.9967 F1)" },
+      { val: "99.67<span>%</span> Acc", lbl: "LightGBM right-sizing (0.9967 F1)" },
       { val: "0.8416 AUC", lbl: "Isolation Forest (n=55,514)" },
       { val: "R² 0.93 / PPO", lbl: "Spend forecast + 29/29 pytest" }
     ],
@@ -162,20 +151,17 @@ const PROJECTS = [
       {
         type: "image",
         src: "assets/projects/neuro/ai_rightsizing.jpg",
-        caption: "AI Right-Sizing Engine: LightGBM, Borg Resilience & PPO Consensus",
-        dark: false
+        caption: "AI Right-Sizing Engine: LightGBM, Borg Resilience & PPO Consensus"
       },
       {
         type: "image",
         src: "assets/projects/neuro/auto_rollback.jpg",
-        caption: "600s Post-Optimization Finite State Machine & Auto-Rollback Safeguard",
-        dark: false
+        caption: "600s Post-Optimization Finite State Machine & Auto-Rollback Safeguard"
       },
       {
         type: "image",
         src: "assets/projects/neuro/live_telemetry.jpg",
-        caption: "Live Telemetry Stream vs. 85% Safety Threshold Monitoring",
-        dark: false
+        caption: "Live Telemetry Stream vs. 85% Safety Threshold Monitoring"
       }
     ],
     bullets: [
@@ -195,7 +181,7 @@ const PROJECTS = [
       "16-module offline MATLAB & Simulink PHC screening system featuring ResNet-50 5-level ICDR grading, Lesion/Vessel U-Nets, temperature scaling (T=2.1414), OOD/entropy gating, Grad-CAM explainability, and 3D retinal vascular modeling.",
     kpis: [
       { val: "16 Modules", lbl: "100% offline PHC & Simulink" },
-      { val: "T = 2.1414", lbl: "Uncertainty + OOD safety gate" },
+      { val: "T <span>=</span> 2.1414", lbl: "Uncertainty + OOD safety gate" },
       { val: "36 / 36 Pass", lbl: "Clinical regression tests" }
     ],
     tags: ["MATLAB", "Simulink", "ResNet-50", "U-Net", "Grad-CAM", "SQLite"],
@@ -206,20 +192,17 @@ const PROJECTS = [
         type: "youtube",
         youtubeId: "qFzCdkRTA2U",
         poster: "assets/projects/drishti/clinical_report.jpg",
-        caption: "Project Demo Video (YouTube): Complete 16-Module Offline DR Walkthrough",
-        dark: false
+        caption: "Project Demo Video (YouTube): Complete 16-Module Offline DR Walkthrough"
       },
       {
         type: "image",
         src: "assets/projects/drishti/clinical_report.jpg",
-        caption: "6-Panel Clinical Screening Report with Grad-CAM, Lesions & Safety Gate",
-        dark: false
+        caption: "6-Panel Clinical Screening Report with Grad-CAM, Lesions & Safety Gate"
       },
       {
         type: "image",
         src: "assets/projects/drishti/retina_3d.jpg",
-        caption: "Decoupled 3D Retinal Vascular Relief Mesh & Synthetic OCT B-Scan",
-        dark: true
+        caption: "Decoupled 3D Retinal Vascular Relief Mesh & Synthetic OCT B-Scan"
       }
     ],
     bullets: [
@@ -239,7 +222,7 @@ const PROJECTS = [
       "TensorFlow 4-class volumetric 3D U-Net (Dice + sparse cross-entropy) fusing FLAIR, T1ce, and T2 MRI sequences with percentile clipping, per-slice CLAHE enhancement, resumable checkpoints, and 3D Slicer / ITK-SNAP NIfTI exports.",
     kpis: [
       { val: "4-Class 3D", lbl: "Dice + Sparse CE loss net" },
-      { val: "FLAIR/T1ce/T2", lbl: "Multi-modal NIfTI stacking" },
+      { val: "FLAIR / T1ce / T2", lbl: "Multi-modal NIfTI stacking" },
       { val: "3D Slicer", lbl: "Full-res clinical NIfTI out" }
     ],
     tags: ["TensorFlow", "3D U-Net", "NIfTI", "OpenCV CLAHE", "ITK-SNAP"],
@@ -248,20 +231,17 @@ const PROJECTS = [
       {
         type: "image",
         src: "assets/projects/brats/flair_pred.jpg",
-        caption: "Enhanced FLAIR MRI Input vs. 4-Class 3D U-Net Tumour Prediction",
-        dark: true
+        caption: "Enhanced FLAIR MRI Input vs. 4-Class 3D U-Net Tumour Prediction"
       },
       {
         type: "image",
         src: "assets/projects/brats/t1ce_3d.jpg",
-        caption: "Multi-Planar T1ce Contrast-Enhanced NIfTI Volume Inspection",
-        dark: true
+        caption: "Multi-Planar T1ce Contrast-Enhanced NIfTI Volume Inspection"
       },
       {
         type: "image",
         src: "assets/projects/brats/seg_mask_3d.jpg",
-        caption: "Full-Resolution 3D Segmentation Overlay Export for 3D Slicer / ITK-SNAP",
-        dark: true
+        caption: "Full-Resolution 3D Segmentation Overlay Export for 3D Slicer / ITK-SNAP"
       }
     ],
     bullets: [
@@ -273,50 +253,55 @@ const PROJECTS = [
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
+  const body = document.body;
   const scrollBar = document.getElementById("scroll-progress");
-  const header = document.getElementById("site-header");
-  const portraitImg = document.getElementById("portrait-img");
-  const portraitCard = document.getElementById("portrait-card");
+  const navPill = document.getElementById("nav-pill");
+  const motionBtn = document.getElementById("motion-toggle");
+  const motionIcon = document.getElementById("motion-icon");
+  const motionLabel = document.getElementById("motion-label");
+  const portraitFrame = document.getElementById("portrait-frame");
+  const heroImg = document.getElementById("hero-portrait");
 
-  // Smooth Curtain Reveal for Studio Portrait
+  // Smooth Curtain + Aura Unveil for Obsidian Halftone Portrait
   const revealPortrait = () => {
-    requestAnimationFrame(() => portraitImg.classList.add("revealed"));
+    requestAnimationFrame(() => portraitFrame.classList.add("revealed"));
   };
-  if (portraitImg.complete) {
+  if (heroImg.complete) {
     setTimeout(revealPortrait, 120);
   } else {
-    portraitImg.addEventListener("load", () => setTimeout(revealPortrait, 80));
+    heroImg.addEventListener("load", () => setTimeout(revealPortrait, 80));
   }
 
-  // Subtle 3D Tilt on Portrait Hover
-  if (portraitCard && window.matchMedia("(pointer: fine)").matches) {
-    portraitCard.addEventListener("pointermove", (e) => {
-      const r = portraitCard.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      portraitCard.style.transform = `rotateY(${nx * 6}deg) rotateX(${-ny * 6}deg)`;
-    });
-    portraitCard.addEventListener("pointerleave", () => {
-      portraitCard.style.transform = "rotateY(0deg) rotateX(0deg)";
-    });
-  }
+  let motionEnabled = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const syncMotionUI = () => {
+    body.classList.toggle("no-motion", !motionEnabled);
+    motionBtn.setAttribute("aria-pressed", String(motionEnabled));
+    motionIcon.textContent = motionEnabled ? "❚❚" : "▶";
+    motionLabel.textContent = motionEnabled ? "MOTION ON" : "MOTION OFF";
+  };
+  syncMotionUI();
 
-  // Scroll Progress + Active Nav Links
-  const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
-  const sections = ["projects", "about", "skills", "education", "contact"].map((id) =>
+  motionBtn.addEventListener("click", () => {
+    motionEnabled = !motionEnabled;
+    syncMotionUI();
+  });
+
+  // Scroll Progress + Active Nav Highlighting
+  const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
+  const sections = ["work", "about", "stack", "education", "contact"].map((id) =>
     document.getElementById(id)
   );
 
   const onScroll = () => {
     const h = document.documentElement.scrollHeight - window.innerHeight;
     scrollBar.style.width = `${h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0}%`;
-    header.classList.toggle("scrolled", window.scrollY > 18);
+    navPill.classList.toggle("scrolled", window.scrollY > 40);
 
-    let activeId = "";
+    let currentId = "";
     for (const sec of sections) {
-      if (sec && window.scrollY + 140 >= sec.offsetTop) activeId = sec.id;
+      if (sec && window.scrollY + 180 >= sec.offsetTop) currentId = sec.id;
     }
-    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`));
+    navAnchors.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`));
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -325,18 +310,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const menuToggle = document.getElementById("menu-toggle");
   const mobileDrawer = document.getElementById("mobile-drawer");
   const closeDrawer = document.getElementById("close-drawer");
-  const setDrawer = (open) => {
+  const toggleDrawer = (open) => {
     mobileDrawer.classList.toggle("open", open);
     mobileDrawer.setAttribute("aria-hidden", String(!open));
   };
-  menuToggle.addEventListener("click", () => setDrawer(true));
-  closeDrawer.addEventListener("click", () => setDrawer(false));
-  document.querySelectorAll(".drawer-link").forEach((l) => l.addEventListener("click", () => setDrawer(false)));
+  menuToggle.addEventListener("click", () => toggleDrawer(true));
+  closeDrawer.addEventListener("click", () => toggleDrawer(false));
+  document.querySelectorAll(".drawer-link").forEach((l) => l.addEventListener("click", () => toggleDrawer(false)));
 
-  // Helper: Render Individual Slide Content
-  const createSlideElement = (item, isActive, isModal = false) => {
+  // Helper: Render Slide Content cleanly
+  const createSlideEl = (item, isActive, isModal = false) => {
     const slide = document.createElement("div");
-    slide.className = `${isModal ? "modal-slide" : "media-slide"}${item.dark ? " dark-stage" : ""}${isActive ? " active" : ""}`;
+    slide.className = `${isModal ? "modal-slide" : "media-slide"}${isActive ? " active" : ""}`;
 
     if (item.type === "video") {
       const vid = document.createElement("video");
@@ -347,9 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
       vid.playsInline = true;
       vid.preload = "metadata";
       vid.controls = isModal || false;
-      if (!isModal) {
-        vid.autoplay = true;
-      }
+      if (!isModal) vid.autoplay = true;
       slide.appendChild(vid);
     } else if (item.type === "youtube") {
       if (isModal) {
@@ -364,12 +347,13 @@ document.addEventListener("DOMContentLoaded", () => {
         img.alt = item.caption;
         img.loading = "lazy";
         slide.appendChild(img);
-        const playOverlay = document.createElement("button");
-        playOverlay.type = "button";
-        playOverlay.className = "btn btn-accent btn-sm";
-        playOverlay.style.cssText = "position:absolute; z-index:4; box-shadow:0 10px 30px rgba(0,0,0,0.45);";
-        playOverlay.textContent = "▶ Play Project Demo Video";
-        slide.appendChild(playOverlay);
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "btn-pill btn-pill-accent btn-sm";
+        playBtn.style.cssText = "position:absolute; z-index:4; box-shadow:0 12px 32px rgba(0,0,0,0.65);";
+        playBtn.textContent = "▶ Play Project Demo Video";
+        slide.appendChild(playBtn);
       }
     } else {
       const img = document.createElement("img");
@@ -381,7 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return slide;
   };
 
-  // Render All 6 Project Cards with Crossfade Galleries
+  // Render All 6 Obsidian Cards with Smooth Crossfade Media Carousels
   const grid = document.getElementById("projects-grid");
 
   PROJECTS.forEach((proj) => {
@@ -389,43 +373,40 @@ document.addEventListener("DOMContentLoaded", () => {
     card.className = "project-card reveal";
     card.dataset.category = proj.category;
 
-    // Carousel Viewport
     const carousel = document.createElement("div");
     carousel.className = "media-carousel";
 
-    let currentIndex = 0;
+    let currentIdx = 0;
     const slides = proj.media.map((m, idx) => {
-      const el = createSlideElement(m, idx === 0, false);
+      const el = createSlideEl(m, idx === 0, false);
       if (m.type === "youtube") {
-        const btn = el.querySelector("button");
-        if (btn) btn.addEventListener("click", () => openModal(proj, idx));
+        const b = el.querySelector("button");
+        if (b) b.addEventListener("click", () => openModal(proj, idx));
       }
       carousel.appendChild(el);
       return el;
     });
 
-    // Top overlay bar (Badge + Expand)
     const topBar = document.createElement("div");
     topBar.className = "media-top-bar";
     const typeBadge = document.createElement("span");
-    const updateTypeBadge = (idx) => {
+    const syncBadge = (idx) => {
       const m = proj.media[idx];
       const isVid = m.type === "video" || m.type === "youtube";
       typeBadge.className = `media-badge${isVid ? " video-pill" : ""}`;
       typeBadge.textContent = m.type === "video" ? "DEMO VIDEO" : m.type === "youtube" ? "YOUTUBE DEMO" : `VIEW ${idx + 1}/${proj.media.length}`;
     };
-    updateTypeBadge(0);
+    syncBadge(0);
 
     const expandBtn = document.createElement("button");
-    expandBtn.className = "media-expand-btn";
     expandBtn.type = "button";
+    expandBtn.className = "media-expand-btn";
     expandBtn.textContent = "Inspect Gallery ↗";
-    expandBtn.addEventListener("click", () => openModal(proj, currentIndex));
+    expandBtn.addEventListener("click", () => openModal(proj, currentIdx));
 
     topBar.append(typeBadge, expandBtn);
     carousel.appendChild(topBar);
 
-    // Bottom Carousel Controls
     const ctrlBar = document.createElement("div");
     ctrlBar.className = "carousel-controls";
     const capPill = document.createElement("span");
@@ -434,9 +415,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const navWrap = document.createElement("div");
     navWrap.className = "carousel-nav";
-
     const dotsWrap = document.createElement("div");
     dotsWrap.className = "carousel-dots";
+
     const dots = proj.media.map((_, idx) => {
       const d = document.createElement("button");
       d.type = "button";
@@ -461,112 +442,111 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const setSlide = (nextIdx) => {
       const n = proj.media.length;
-      const prevIdx = currentIndex;
-      currentIndex = (nextIdx + n) % n;
-      if (prevIdx === currentIndex) return;
+      const oldIdx = currentIdx;
+      currentIdx = (nextIdx + n) % n;
+      if (oldIdx === currentIdx) return;
 
-      const oldVid = slides[prevIdx].querySelector("video");
+      const oldVid = slides[oldIdx].querySelector("video");
       if (oldVid) oldVid.pause();
 
-      slides[prevIdx].classList.remove("active");
-      dots[prevIdx].classList.remove("active");
+      slides[oldIdx].classList.remove("active");
+      dots[oldIdx].classList.remove("active");
 
-      slides[currentIndex].classList.add("active");
-      dots[currentIndex].classList.add("active");
+      slides[currentIdx].classList.add("active");
+      dots[currentIdx].classList.add("active");
 
-      const newVid = slides[currentIndex].querySelector("video");
+      const newVid = slides[currentIdx].querySelector("video");
       if (newVid) newVid.play().catch(() => {});
 
-      capPill.textContent = proj.media[currentIndex].caption;
-      updateTypeBadge(currentIndex);
+      capPill.textContent = proj.media[currentIdx].caption;
+      syncBadge(currentIdx);
     };
 
-    prevBtn.addEventListener("click", () => setSlide(currentIndex - 1));
-    nextBtn.addEventListener("click", () => setSlide(currentIndex + 1));
+    prevBtn.addEventListener("click", () => setSlide(currentIdx - 1));
+    nextBtn.addEventListener("click", () => setSlide(currentIdx + 1));
 
     navWrap.append(prevBtn, dotsWrap, nextBtn);
     ctrlBar.append(capPill, navWrap);
     carousel.appendChild(ctrlBar);
 
-    // Body Content
     const bodyEl = document.createElement("div");
     bodyEl.className = "project-body";
     bodyEl.innerHTML = `
       <div>
-        <div class="project-meta">
-          <span>${proj.badge}</span>
-          <span class="date">${proj.date}</span>
+        <div class="project-meta-row">
+          <span class="project-badge">${proj.badge}</span>
+          <span class="mono-label">${proj.date}</span>
         </div>
         <h3 class="project-title">${proj.title}</h3>
-        <p class="project-desc">${proj.summary}</p>
+        <p class="project-summary">${proj.summary}</p>
       </div>
       <div>
-        <div class="kpi-strip">
+        <div class="project-metrics-strip">
           ${proj.kpis
             .map(
               (k) => `
             <div>
-              <div class="kpi-val">${k.val}</div>
-              <div class="kpi-lbl">${k.lbl}</div>
+              <div class="pm-val">${k.val}</div>
+              <div class="pm-lbl">${k.lbl}</div>
             </div>
           `
             )
             .join("")}
         </div>
-        <div class="tag-list" style="margin-top:0.95rem;">
+        <div class="tag-row" style="margin-top:0.95rem;">
           ${proj.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
         </div>
       </div>
-      <div class="card-footer">
-        <button type="button" class="btn btn-primary btn-sm view-details-btn">View Architecture &amp; Media &rarr;</button>
+      <div class="card-actions">
+        <button type="button" class="btn-pill btn-pill-accent btn-sm open-case-btn">Architecture &amp; Media &rarr;</button>
         <div style="display:flex; gap:1rem; align-items:center;">
-          ${proj.extVideo ? `<a href="${proj.extVideo}" target="_blank" rel="noopener noreferrer" style="font-size:0.84rem; font-weight:600; color:var(--primary);">YouTube Demo &#8599;</a>` : ""}
-          <a href="${proj.repo}" target="_blank" rel="noopener noreferrer" style="font-size:0.84rem; font-weight:600; color:var(--text);">GitHub Repo &#8599;</a>
+          ${proj.extVideo ? `<a href="${proj.extVideo}" target="_blank" rel="noopener noreferrer" class="link-underline">YouTube Demo &#8599;</a>` : ""}
+          <a href="${proj.repo}" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub &#8599;</a>
         </div>
       </div>
     `;
-    bodyEl.querySelector(".view-details-btn").addEventListener("click", () => openModal(proj, currentIndex));
+    bodyEl.querySelector(".open-case-btn").addEventListener("click", () => openModal(proj, currentIdx));
 
     card.append(carousel, bodyEl);
     grid.appendChild(card);
   });
 
-  // Reveal Observer (after cards render)
+  // Scroll Reveal Observer
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
-    const obs = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("visible");
-            obs.unobserve(e.target);
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
           }
         });
       },
       { threshold: 0.1 }
     );
-    reveals.forEach((el) => obs.observe(el));
+    reveals.forEach((el) => observer.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add("visible"));
   }
 
-  // Domain Filter Pills
-  const filterBtns = document.querySelectorAll(".filter-pill");
-  const cards = document.querySelectorAll(".project-card");
+  // Work Filter Pills
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const projectCards = document.querySelectorAll(".project-card");
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      const target = btn.dataset.filter;
-      cards.forEach((c) => {
-        const cats = (c.dataset.category || "").split(" ");
-        c.classList.toggle("hidden", !(target === "all" || cats.includes(target)));
+      const filter = btn.dataset.filter;
+      projectCards.forEach((card) => {
+        const cats = (card.dataset.category || "").split(" ");
+        card.classList.toggle("hidden", !(filter === "all" || cats.includes(filter)));
       });
     });
   });
 
-  // Fullscreen Media & Case-Study Modal
-  const modalBackdrop = document.getElementById("case-modal");
+  // Case Study & Media Modal
+  const modal = document.getElementById("case-modal");
   const modalClose = document.getElementById("modal-close");
   const mKicker = document.getElementById("modal-kicker");
   const mTitle = document.getElementById("modal-title");
@@ -610,7 +590,7 @@ document.addEventListener("DOMContentLoaded", () => {
     mThumbs.innerHTML = "";
     activeModalIdx = startIdx;
     activeModalSlides = proj.media.map((m, idx) => {
-      const slide = createSlideElement(m, idx === startIdx, true);
+      const slide = createSlideEl(m, idx === startIdx, true);
       mStage.appendChild(slide);
 
       const thumb = document.createElement("button");
@@ -629,9 +609,9 @@ document.addEventListener("DOMContentLoaded", () => {
       mBullets.appendChild(li);
     });
 
-    modalBackdrop.classList.add("open");
-    modalBackdrop.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    body.style.overflow = "hidden";
     const activeVid = activeModalSlides[startIdx]?.querySelector("video");
     if (activeVid) activeVid.play().catch(() => {});
   }
@@ -639,20 +619,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeModal = () => {
     mStage.querySelectorAll("video").forEach((v) => v.pause());
     mStage.querySelectorAll("iframe").forEach((f) => (f.src = ""));
-    modalBackdrop.classList.remove("open");
-    modalBackdrop.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    body.style.overflow = "";
   };
 
   modalClose.addEventListener("click", closeModal);
-  modalBackdrop.addEventListener("click", (e) => {
-    if (e.target === modalBackdrop) closeModal();
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeModal();
   });
 
-  // Toast & Copy Actions
+  // Toast + Copy Chips
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
   const showToast = (msg) => {
@@ -662,9 +642,9 @@ document.addEventListener("DOMContentLoaded", () => {
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
   };
 
-  document.querySelectorAll(".copy-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const val = btn.dataset.copy;
+  document.querySelectorAll(".copy-chip").forEach((chip) => {
+    chip.addEventListener("click", async () => {
+      const val = chip.dataset.copy;
       try {
         await navigator.clipboard.writeText(val);
         showToast(`Copied: ${val}`);
@@ -678,21 +658,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const contactForm = document.getElementById("contact-form");
   const copyDraftBtn = document.getElementById("copy-draft-btn");
 
-  const getDraft = () => ({
+  const buildDraftText = () => ({
     subject: document.getElementById("sender-subject").value.trim() || "Onsite AI/ML Internship Inquiry — Madhu Prasad R",
-    body: `Hi Madhu,\n\n${document.getElementById("sender-body").value.trim()}\n\nBest regards,\n${document.getElementById("sender-name").value.trim() || "Recruiter"}`
+    body: `Hi Madhu,\n\n${document.getElementById("sender-body").value.trim()}\n\nBest regards,\n${document.getElementById("sender-name").value.trim() || "Visitor"}`
   });
 
   contactForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const { subject, body } = getDraft();
-    window.location.href = `mailto:madhuprasadr1@gmail.com?cc=madhuprasadrdvg4@gmail.com&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const { subject, body: mailBody } = buildDraftText();
+    window.location.href = `mailto:madhuprasadr1@gmail.com?cc=madhuprasadrdvg4@gmail.com&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
     showToast("Opening email draft to madhuprasadr1@gmail.com");
   });
 
   copyDraftBtn.addEventListener("click", async () => {
-    const { subject, body } = getDraft();
-    const full = `To: madhuprasadr1@gmail.com, madhuprasadrdvg4@gmail.com\nSubject: ${subject}\n\n${body}`;
+    const { subject, body: mailBody } = buildDraftText();
+    const full = `To: madhuprasadr1@gmail.com, madhuprasadrdvg4@gmail.com\nSubject: ${subject}\n\n${mailBody}`;
     try {
       await navigator.clipboard.writeText(full);
       showToast("Draft message copied to clipboard");
@@ -701,21 +681,101 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Live IST Footer Time
+  // Live IST Clock in Footer
   const clockEl = document.getElementById("ist-clock");
-  const tickClock = () => {
+  const updateClock = () => {
     try {
-      const t = new Intl.DateTimeFormat("en-IN", {
+      const ist = new Intl.DateTimeFormat("en-IN", {
         timeZone: "Asia/Kolkata",
         hour: "2-digit",
         minute: "2-digit",
         hour12: true
       }).format(new Date());
-      clockEl.textContent = `DAVANAGERE, IN · ${t.toUpperCase()} IST`;
+      clockEl.textContent = `DAVANAGERE, IN · ${ist.toUpperCase()} IST`;
     } catch {
       clockEl.textContent = "DAVANAGERE, INDIA";
     }
   };
-  tickClock();
-  setInterval(tickClock, 30000);
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  // =========================================================================
+  // Smooth Edge-Aura Halftone Embers + Gentle Pointer Parallax (Face Clean!)
+  // =========================================================================
+  const canvas = document.getElementById("hero-particles");
+  const ctx = canvas.getContext("2d");
+  const particles = [];
+  const COUNT = 72;
+
+  const resizeCanvas = () => {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.floor(rect.width * window.devicePixelRatio));
+    canvas.height = Math.max(1, Math.floor(rect.height * window.devicePixelRatio));
+  };
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  // Restrict ember coordinates strictly to perimeter shoulders/background (never over central face!)
+  for (let i = 0; i < COUNT; i++) {
+    const onSides = i % 2 === 0;
+    const x = onSides ? (Math.random() > 0.5 ? 0.1 + Math.random() * 0.2 : 0.7 + Math.random() * 0.2) : 0.2 + Math.random() * 0.6;
+    const y = onSides ? 0.25 + Math.random() * 0.65 : 0.72 + Math.random() * 0.24;
+    particles.push({
+      x,
+      y,
+      r: 0.8 + Math.random() * 1.4,
+      vx: (Math.random() - 0.5) * 0.00035,
+      vy: 0.0002 + Math.random() * 0.00045,
+      amber: Math.random() > 0.45,
+      alpha: 0.16 + Math.random() * 0.42
+    });
+  }
+
+  let pointerX = 0;
+  let pointerY = 0;
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      if (!motionEnabled) return;
+      pointerX = (e.clientX / window.innerWidth - 0.5) * 9;
+      pointerY = (e.clientY / window.innerHeight - 0.5) * 7;
+      heroImg.style.transform = `translate3d(${pointerX * 0.5}px, ${pointerY * 0.5}px, 0) scale(${1 - Math.min(0.06, (window.scrollY / 500) * 0.06)})`;
+    },
+    { passive: true }
+  );
+
+  const renderParticles = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (motionEnabled) {
+      const scrollFactor = Math.min(1, window.scrollY / 420);
+      if (portraitFrame.classList.contains("revealed")) {
+        heroImg.style.opacity = String(Math.max(0.24, 1 - scrollFactor * 0.76));
+        heroImg.style.transform = `translate3d(${pointerX * 0.5}px, ${pointerY * 0.5 + scrollFactor * 18}px, 0) scale(${1 - scrollFactor * 0.05})`;
+      }
+
+      const speedMult = 1 + scrollFactor * 3.0;
+      for (const p of particles) {
+        p.x += p.vx * speedMult + (p.x - 0.5) * scrollFactor * 0.0018;
+        p.y += p.vy * speedMult;
+        if (p.y > 0.98 || p.x < 0.05 || p.x > 0.95) {
+          p.x = Math.random() > 0.5 ? 0.1 + Math.random() * 0.2 : 0.7 + Math.random() * 0.2;
+          p.y = 0.22 + Math.random() * 0.5;
+        }
+        const px = p.x * canvas.width;
+        const py = p.y * canvas.height;
+        const radius = p.r * window.devicePixelRatio;
+        ctx.beginPath();
+        ctx.arc(px, py, radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.amber
+          ? `rgba(224, 109, 68, ${p.alpha * (0.55 + scrollFactor * 0.45)})`
+          : `rgba(244, 242, 238, ${p.alpha * 0.5})`;
+        ctx.fill();
+      }
+    } else {
+      heroImg.style.transform = "";
+      heroImg.style.opacity = "1";
+    }
+    requestAnimationFrame(renderParticles);
+  };
+  requestAnimationFrame(renderParticles);
 });
