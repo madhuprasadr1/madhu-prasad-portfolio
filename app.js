@@ -711,9 +711,9 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(updateClock, 30000);
 
   // =========================================================================
-  // INTERACTIVE HALFTONE DOT-MATRIX PORTRAIT (Exact Video Style)
-  // Samples assets/madhu-portrait.jpg into monochrome + warm amber dots
-  // Responds smoothly to mouse repulsion AND disintegrates on scroll down!
+  // CRISP HIGH-RESOLUTION HALFTONE PORTRAIT + SCROLL DISPERSION PARTICLES
+  // Renders assets/madhu-portrait.jpg sharp at rest (100% clarity),
+  // wakes reactive hover ripples near cursor, and dissolves into particles on scroll.
   // =========================================================================
   const sourceImg = document.getElementById("portrait-source");
   const canvas = document.getElementById("portrait-canvas");
@@ -723,7 +723,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let cw = 0;
   let ch = 0;
   let dpr = 1;
-  let entranceProgress = 0;
   let mouse = { x: -9999, y: -9999, active: false };
 
   function buildPortraitDots() {
@@ -738,9 +737,9 @@ document.addEventListener("DOMContentLoaded", () => {
     canvas.width = Math.floor(cw * dpr);
     canvas.height = Math.floor(ch * dpr);
 
-    // Offscreen sample grid tuned for razor-crisp halftone portrait
-    const gridCols = cw < 330 ? 84 : 112;
-    const gridRows = cw < 330 ? 84 : 112;
+    // Dense grid for clean particle dissolve when scrolling or hovering
+    const gridCols = cw < 340 ? 96 : 136;
+    const gridRows = cw < 340 ? 96 : 136;
     const off = document.createElement("canvas");
     off.width = gridCols;
     off.height = gridRows;
@@ -760,31 +759,30 @@ document.addEventListener("DOMContentLoaded", () => {
         const b = data[idx + 2];
 
         const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-        // Feather bottom and side edges smoothly into #070708
         const nx = (gx / gridCols - 0.5) * 2;
-        const ny = (gy / gridRows - 0.44) * 2;
-        const radial = Math.sqrt(nx * nx * 1.15 + ny * ny * 0.95);
-        const mask = Math.max(0, Math.min(1, 1 - Math.pow(radial, 3.2)));
+        const ny = (gy / gridRows - 0.45) * 2;
+        const radial = Math.sqrt(nx * nx * 1.05 + ny * ny * 0.9);
+        const mask = Math.max(0, Math.min(1, 1 - Math.pow(radial, 3.6)));
         const effLum = lum * mask;
 
-        if (effLum > 0.048) {
+        if (effLum > 0.06) {
           const hx = (gx + 0.5) * cellW;
           const hy = (gy + 0.5) * cellH;
-          const angle = Math.atan2(hy - ch * 0.42, hx - cw * 0.5) + (Math.random() - 0.5) * 0.7;
-          const spread = 45 + Math.random() * 145;
+          const angle = Math.atan2(hy - ch * 0.44, hx - cw * 0.5) + (Math.random() - 0.5) * 0.65;
+          const spread = 42 + Math.random() * 140;
 
           dots.push({
             hx,
             hy,
-            x: hx + Math.cos(angle) * 14 * (Math.random() - 0.5),
-            y: hy - 10 * Math.random(),
+            x: hx,
+            y: hy,
             vx: 0,
             vy: 0,
             dxScroll: Math.cos(angle) * spread,
-            dyScroll: 40 + Math.abs(Math.sin(angle)) * 150 + Math.random() * 90,
-            r: Math.max(0.65, (0.28 + effLum * 0.92) * (cellW * 0.44)),
-            color: `rgb(${Math.min(255, Math.round(r * 1.12))}, ${Math.min(255, Math.round(g * 1.08))}, ${Math.min(255, Math.round(b * 1.04))})`,
-            alpha: Math.min(1, 0.38 + effLum * 0.95)
+            dyScroll: -28 - Math.abs(Math.sin(angle)) * 115 - Math.random() * 75,
+            r: Math.max(0.65, (0.35 + effLum * 0.85) * (cellW * 0.48)),
+            color: `rgb(${Math.min(255, Math.round(r * 1.08))}, ${Math.min(255, Math.round(g * 1.05))}, ${Math.min(255, Math.round(b * 1.02))})`,
+            alpha: Math.min(1, 0.42 + effLum * 0.9)
           });
         }
       }
@@ -809,46 +807,66 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function animatePortrait() {
-    if (dots.length > 0 && motionEnabled) {
-      entranceProgress = Math.min(1, entranceProgress + 0.04);
-      const scrollRatio = Math.min(1, window.scrollY / 380);
-      const fadeAlpha = Math.max(0, 1 - scrollRatio * 1.05);
+    const scrollRatio = Math.min(1, window.scrollY / 320);
 
+    if (!motionEnabled) {
+      sourceImg.style.opacity = "1";
+      requestAnimationFrame(animatePortrait);
+      return;
+    }
+
+    // Keep base portrait 100% sharp at top; crossfade smoothly into particle dissolve on scroll
+    const baseOpacity = Math.max(0, 1 - scrollRatio * 3.1);
+    sourceImg.style.opacity = String(baseOpacity);
+
+    const dissolveWeight = Math.min(1, scrollRatio * 3.2);
+    const fadeOut = Math.max(0, 1 - Math.max(0, scrollRatio - 0.25) / 0.75);
+
+    if (dots.length > 0) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cw, ch);
 
-      const repulseRadius = 68;
-      for (let i = 0; i < dots.length; i++) {
-        const p = dots[i];
-        const tx = p.hx + p.dxScroll * scrollRatio * scrollRatio;
-        const ty = p.hy + p.dyScroll * scrollRatio * scrollRatio;
+      const repulseRadius = 72;
+      const drawCanvas = dissolveWeight > 0.02 || mouse.active;
 
-        if (mouse.active) {
-          const dx = p.x - mouse.x;
-          const dy = p.y - mouse.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < repulseRadius && dist > 0.1) {
-            const force = ((repulseRadius - dist) / repulseRadius) * 4.2;
-            p.vx += (dx / dist) * force;
-            p.vy += (dy / dist) * force;
+      if (drawCanvas && fadeOut > 0.01) {
+        for (let i = 0; i < dots.length; i++) {
+          const p = dots[i];
+          const tx = p.hx + p.dxScroll * scrollRatio * scrollRatio;
+          const ty = p.hy + p.dyScroll * scrollRatio * scrollRatio;
+
+          let hoverWeight = 0;
+          if (mouse.active) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < repulseRadius && dist > 0.1) {
+              const norm = (repulseRadius - dist) / repulseRadius;
+              hoverWeight = norm * 0.85;
+              p.vx += (dx / dist) * norm * 3.6;
+              p.vy += (dy / dist) * norm * 3.6;
+            }
           }
+
+          p.vx = (p.vx + (tx - p.x) * 0.16) * 0.76;
+          p.vy = (p.vy + (ty - p.y) * 0.16) * 0.76;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          const speed = Math.hypot(p.vx, p.vy);
+          const motionWake = Math.min(0.85, speed * 0.28);
+          const particleAlpha = Math.max(dissolveWeight * fadeOut, Math.max(hoverWeight, motionWake));
+
+          if (particleAlpha <= 0.03) continue;
+
+          ctx.globalAlpha = Math.min(1, p.alpha * particleAlpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
         }
-
-        p.vx = (p.vx + (tx - p.x) * 0.14) * 0.78;
-        p.vy = (p.vy + (ty - p.y) * 0.14) * 0.78;
-        p.x += p.vx;
-        p.y += p.vy;
-
-        const curAlpha = p.alpha * entranceProgress * fadeAlpha;
-        if (curAlpha <= 0.02) continue;
-
-        ctx.globalAlpha = curAlpha;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = 1;
       }
-      ctx.globalAlpha = 1;
     }
     requestAnimationFrame(animatePortrait);
   }
