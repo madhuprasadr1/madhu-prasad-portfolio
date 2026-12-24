@@ -350,13 +350,13 @@ video {
    ========================================================================== */
 .hero-section {
   position: relative;
-  min-height: min(100svh, 920px);
+  min-height: min(100svh, 900px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 5.25rem clamp(1.1rem, 4vw, 3.25rem) 1.55rem;
+  padding: 4.85rem clamp(1.1rem, 4vw, 3.25rem) 1.25rem;
+  background: var(--bg);
   overflow: hidden;
-  z-index: 2;
 }
 
 .hero-top-meta {
@@ -431,7 +431,7 @@ video {
   gap: 0.35rem;
 }
 
-/* Halftone Particle Canvas Stage */
+/* Crisp Uncropped First-Generated Portrait */
 .hero-stage {
   position: relative;
   display: flex;
@@ -442,46 +442,25 @@ video {
   margin: 0.35rem auto 0.75rem;
   max-width: 980px;
   width: 100%;
-  z-index: 4;
 }
 
 .portrait-frame {
   position: relative;
-  width: clamp(290px, 34vw, 415px);
+  width: clamp(275px, 31vw, 385px);
   aspect-ratio: 1 / 1;
-  margin-bottom: -2.8rem;
+  margin-bottom: -1.6rem;
   user-select: none;
 }
 
 .portrait-base {
   position: relative;
-  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 14%;
-  -webkit-mask-image: radial-gradient(ellipse 48% 49% at 50% 47%, #000 50%, rgba(0, 0, 0, 0.5) 75%, transparent 99%);
-  mask-image: radial-gradient(ellipse 48% 49% at 50% 47%, #000 50%, rgba(0, 0, 0, 0.5) 75%, transparent 99%);
-  transition: opacity 0.14s linear;
-}
-
-.portrait-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: auto;
-  touch-action: pan-y;
-}
-
-body.no-motion .portrait-canvas {
-  display: none;
-}
-
-body.no-motion .portrait-base {
-  opacity: 1 !important;
+  object-fit: contain;
+  object-position: center center;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, rgba(0, 0, 0, 0.55) 93%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, rgba(0, 0, 0, 0.55) 93%, transparent 100%);
 }
 
 .hero-eyebrow {
@@ -551,8 +530,8 @@ body.no-motion .portrait-base {
   gap: 0.85rem;
   width: 100%;
   max-width: 1380px;
-  margin: 1.2rem auto 0;
-  padding-top: 1.15rem;
+  margin: 0.65rem auto 0;
+  padding-top: 0.75rem;
   padding-right: 9.5rem;
   z-index: 5;
 }
@@ -1442,8 +1421,8 @@ body.no-motion .modal-slide {
     max-width: 100%;
   }
   .portrait-frame {
-    width: min(82vw, 315px);
-    margin: 0.5rem auto -1.5rem;
+    width: min(76vw, 295px);
+    margin: 0.25rem auto -1.1rem;
   }
   .hero-name {
     font-size: clamp(2.45rem, 10.2vw, 3.6rem);
