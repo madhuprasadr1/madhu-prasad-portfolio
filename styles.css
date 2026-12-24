@@ -448,7 +448,7 @@ video {
   position: relative;
   width: clamp(275px, 31vw, 385px);
   aspect-ratio: 1 / 1;
-  margin-bottom: -1.6rem;
+  margin-bottom: -0.75rem;
   user-select: none;
 }
 
@@ -459,8 +459,6 @@ video {
   object-fit: contain;
   object-position: center center;
   mix-blend-mode: lighten;
-  -webkit-mask-image: linear-gradient(to bottom, #000 82%, rgba(0, 0, 0, 0.55) 93%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 82%, rgba(0, 0, 0, 0.55) 93%, transparent 100%);
 }
 
 .hero-eyebrow {
