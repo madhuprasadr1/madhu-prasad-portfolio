@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Madhu Prasad R — Obsidian Portfolio Interactive Controller & Crossfades
+   Madhu Prasad R — Times New Roman Obsidian Portfolio
+   Real-Time Canvas Halftone Dot-Matrix Portrait + Crossfade Galleries
    ========================================================================== */
 
 const PROJECTS = [
@@ -259,18 +260,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const motionBtn = document.getElementById("motion-toggle");
   const motionIcon = document.getElementById("motion-icon");
   const motionLabel = document.getElementById("motion-label");
-  const portraitFrame = document.getElementById("portrait-frame");
-  const heroImg = document.getElementById("hero-portrait");
-
-  // Smooth Curtain + Aura Unveil for Obsidian Halftone Portrait
-  const revealPortrait = () => {
-    requestAnimationFrame(() => portraitFrame.classList.add("revealed"));
-  };
-  if (heroImg.complete) {
-    setTimeout(revealPortrait, 120);
-  } else {
-    heroImg.addEventListener("load", () => setTimeout(revealPortrait, 80));
-  }
 
   let motionEnabled = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const syncMotionUI = () => {
@@ -286,11 +275,21 @@ document.addEventListener("DOMContentLoaded", () => {
     syncMotionUI();
   });
 
-  // Scroll Progress + Active Nav Highlighting
+  // Scroll Progress + Active Nav Highlighting (using true document offsets)
   const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
   const sections = ["work", "about", "stack", "education", "contact"].map((id) =>
     document.getElementById(id)
   );
+
+  const revealVisibleNodes = () => {
+    const vh = window.innerHeight || 900;
+    document.querySelectorAll(".reveal:not(.visible)").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh * 1.05) {
+        el.classList.add("visible");
+      }
+    });
+  };
 
   const onScroll = () => {
     const h = document.documentElement.scrollHeight - window.innerHeight;
@@ -298,10 +297,15 @@ document.addEventListener("DOMContentLoaded", () => {
     navPill.classList.toggle("scrolled", window.scrollY > 40);
 
     let currentId = "";
-    for (const sec of sections) {
-      if (sec && window.scrollY + 180 >= sec.offsetTop) currentId = sec.id;
+    if (window.scrollY > 240) {
+      for (const sec of sections) {
+        if (!sec) continue;
+        const topDoc = sec.getBoundingClientRect().top + window.scrollY;
+        if (window.scrollY + 200 >= topDoc) currentId = sec.id;
+      }
     }
     navAnchors.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`));
+    revealVisibleNodes();
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -318,7 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
   closeDrawer.addEventListener("click", () => toggleDrawer(false));
   document.querySelectorAll(".drawer-link").forEach((l) => l.addEventListener("click", () => toggleDrawer(false)));
 
-  // Helper: Render Slide Content cleanly
+  // Helper: Slide Content
   const createSlideEl = (item, isActive, isModal = false) => {
     const slide = document.createElement("div");
     slide.className = `${isModal ? "modal-slide" : "media-slide"}${isActive ? " active" : ""}`;
@@ -365,7 +369,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return slide;
   };
 
-  // Render All 6 Obsidian Cards with Smooth Crossfade Media Carousels
+  // Render All 6 Cards
   const grid = document.getElementById("projects-grid");
 
   PROJECTS.forEach((proj) => {
@@ -475,7 +479,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div>
         <div class="project-meta-row">
           <span class="project-badge">${proj.badge}</span>
-          <span class="mono-label">${proj.date}</span>
+          <span class="editorial-label">${proj.date}</span>
         </div>
         <h3 class="project-title">${proj.title}</h3>
         <p class="project-summary">${proj.summary}</p>
@@ -511,7 +515,8 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.appendChild(card);
   });
 
-  // Scroll Reveal Observer
+  // Scroll Reveal Observer + Immediate Pre-Viewport Sweep
+  revealVisibleNodes();
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -523,12 +528,14 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.02, rootMargin: "160px 0px" }
     );
     reveals.forEach((el) => observer.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add("visible"));
   }
+  window.addEventListener("hashchange", () => setTimeout(revealVisibleNodes, 60));
+  window.addEventListener("load", () => setTimeout(revealVisibleNodes, 60));
 
   // Work Filter Pills
   const filterBtns = document.querySelectorAll(".filter-btn");
@@ -545,7 +552,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Case Study & Media Modal
+  // Case Study Modal
   const modal = document.getElementById("case-modal");
   const modalClose = document.getElementById("modal-close");
   const mKicker = document.getElementById("modal-kicker");
@@ -632,7 +639,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") closeModal();
   });
 
-  // Toast + Copy Chips
+  // Toast & Copy Chips
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
   const showToast = (msg) => {
@@ -666,9 +673,13 @@ document.addEventListener("DOMContentLoaded", () => {
   contactForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const { subject, body: mailBody } = buildDraftText();
-    window.location.href = `mailto:madhuprasadr1@gmail.com?cc=madhuprasadrdvg4@gmail.com&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+    window.location.href = `mailto:madhuprasadr1@gmail.com?cc=madhuprasadrdvg4@gmail.com&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyMailSafe(mailBody))}`;
     showToast("Opening email draft to madhuprasadr1@gmail.com");
   });
+
+  function bodyMailSafe(s) {
+    return s || "";
+  }
 
   copyDraftBtn.addEventListener("click", async () => {
     const { subject, body: mailBody } = buildDraftText();
@@ -700,82 +711,146 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(updateClock, 30000);
 
   // =========================================================================
-  // Smooth Edge-Aura Halftone Embers + Gentle Pointer Parallax (Face Clean!)
+  // INTERACTIVE HALFTONE DOT-MATRIX PORTRAIT (Exact Video Style)
+  // Samples assets/madhu-portrait.jpg into monochrome + warm amber dots
+  // Responds smoothly to mouse repulsion AND disintegrates on scroll down!
   // =========================================================================
-  const canvas = document.getElementById("hero-particles");
+  const sourceImg = document.getElementById("portrait-source");
+  const canvas = document.getElementById("portrait-canvas");
   const ctx = canvas.getContext("2d");
-  const particles = [];
-  const COUNT = 72;
 
-  const resizeCanvas = () => {
+  let dots = [];
+  let cw = 0;
+  let ch = 0;
+  let dpr = 1;
+  let entranceProgress = 0;
+  let mouse = { x: -9999, y: -9999, active: false };
+
+  function buildPortraitDots() {
+    if (!sourceImg.complete || sourceImg.naturalWidth === 0) return;
+
     const rect = canvas.getBoundingClientRect();
-    canvas.width = Math.max(1, Math.floor(rect.width * window.devicePixelRatio));
-    canvas.height = Math.max(1, Math.floor(rect.height * window.devicePixelRatio));
-  };
-  resizeCanvas();
-  window.addEventListener("resize", resizeCanvas);
+    if (rect.width < 40) return;
 
-  // Restrict ember coordinates strictly to perimeter shoulders/background (never over central face!)
-  for (let i = 0; i < COUNT; i++) {
-    const onSides = i % 2 === 0;
-    const x = onSides ? (Math.random() > 0.5 ? 0.1 + Math.random() * 0.2 : 0.7 + Math.random() * 0.2) : 0.2 + Math.random() * 0.6;
-    const y = onSides ? 0.25 + Math.random() * 0.65 : 0.72 + Math.random() * 0.24;
-    particles.push({
-      x,
-      y,
-      r: 0.8 + Math.random() * 1.4,
-      vx: (Math.random() - 0.5) * 0.00035,
-      vy: 0.0002 + Math.random() * 0.00045,
-      amber: Math.random() > 0.45,
-      alpha: 0.16 + Math.random() * 0.42
-    });
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.floor(rect.width);
+    ch = Math.floor(rect.height);
+    canvas.width = Math.floor(cw * dpr);
+    canvas.height = Math.floor(ch * dpr);
+
+    // Offscreen sample grid tuned for razor-crisp halftone portrait
+    const gridCols = cw < 330 ? 84 : 112;
+    const gridRows = cw < 330 ? 84 : 112;
+    const off = document.createElement("canvas");
+    off.width = gridCols;
+    off.height = gridRows;
+    const octx = off.getContext("2d", { willReadFrequently: true });
+    octx.drawImage(sourceImg, 0, 0, gridCols, gridRows);
+    const data = octx.getImageData(0, 0, gridCols, gridRows).data;
+
+    dots = [];
+    const cellW = cw / gridCols;
+    const cellH = ch / gridRows;
+
+    for (let gy = 0; gy < gridRows; gy++) {
+      for (let gx = 0; gx < gridCols; gx++) {
+        const idx = (gy * gridCols + gx) * 4;
+        const r = data[idx];
+        const g = data[idx + 1];
+        const b = data[idx + 2];
+
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        // Feather bottom and side edges smoothly into #070708
+        const nx = (gx / gridCols - 0.5) * 2;
+        const ny = (gy / gridRows - 0.44) * 2;
+        const radial = Math.sqrt(nx * nx * 1.15 + ny * ny * 0.95);
+        const mask = Math.max(0, Math.min(1, 1 - Math.pow(radial, 3.2)));
+        const effLum = lum * mask;
+
+        if (effLum > 0.048) {
+          const hx = (gx + 0.5) * cellW;
+          const hy = (gy + 0.5) * cellH;
+          const angle = Math.atan2(hy - ch * 0.42, hx - cw * 0.5) + (Math.random() - 0.5) * 0.7;
+          const spread = 45 + Math.random() * 145;
+
+          dots.push({
+            hx,
+            hy,
+            x: hx + Math.cos(angle) * 14 * (Math.random() - 0.5),
+            y: hy - 10 * Math.random(),
+            vx: 0,
+            vy: 0,
+            dxScroll: Math.cos(angle) * spread,
+            dyScroll: 40 + Math.abs(Math.sin(angle)) * 150 + Math.random() * 90,
+            r: Math.max(0.65, (0.28 + effLum * 0.92) * (cellW * 0.44)),
+            color: `rgb(${Math.min(255, Math.round(r * 1.12))}, ${Math.min(255, Math.round(g * 1.08))}, ${Math.min(255, Math.round(b * 1.04))})`,
+            alpha: Math.min(1, 0.38 + effLum * 0.95)
+          });
+        }
+      }
+    }
   }
 
-  let pointerX = 0;
-  let pointerY = 0;
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      if (!motionEnabled) return;
-      pointerX = (e.clientX / window.innerWidth - 0.5) * 9;
-      pointerY = (e.clientY / window.innerHeight - 0.5) * 7;
-      heroImg.style.transform = `translate3d(${pointerX * 0.5}px, ${pointerY * 0.5}px, 0) scale(${1 - Math.min(0.06, (window.scrollY / 500) * 0.06)})`;
-    },
-    { passive: true }
-  );
+  if (sourceImg.complete && sourceImg.naturalWidth > 0) {
+    buildPortraitDots();
+  } else {
+    sourceImg.addEventListener("load", buildPortraitDots);
+  }
+  window.addEventListener("resize", buildPortraitDots);
 
-  const renderParticles = () => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (motionEnabled) {
-      const scrollFactor = Math.min(1, window.scrollY / 420);
-      if (portraitFrame.classList.contains("revealed")) {
-        heroImg.style.opacity = String(Math.max(0.24, 1 - scrollFactor * 0.76));
-        heroImg.style.transform = `translate3d(${pointerX * 0.5}px, ${pointerY * 0.5 + scrollFactor * 18}px, 0) scale(${1 - scrollFactor * 0.05})`;
-      }
+  canvas.addEventListener("pointermove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+    mouse.active = true;
+  });
+  canvas.addEventListener("pointerleave", () => {
+    mouse.active = false;
+  });
 
-      const speedMult = 1 + scrollFactor * 3.0;
-      for (const p of particles) {
-        p.x += p.vx * speedMult + (p.x - 0.5) * scrollFactor * 0.0018;
-        p.y += p.vy * speedMult;
-        if (p.y > 0.98 || p.x < 0.05 || p.x > 0.95) {
-          p.x = Math.random() > 0.5 ? 0.1 + Math.random() * 0.2 : 0.7 + Math.random() * 0.2;
-          p.y = 0.22 + Math.random() * 0.5;
+  function animatePortrait() {
+    if (dots.length > 0 && motionEnabled) {
+      entranceProgress = Math.min(1, entranceProgress + 0.04);
+      const scrollRatio = Math.min(1, window.scrollY / 380);
+      const fadeAlpha = Math.max(0, 1 - scrollRatio * 1.05);
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cw, ch);
+
+      const repulseRadius = 68;
+      for (let i = 0; i < dots.length; i++) {
+        const p = dots[i];
+        const tx = p.hx + p.dxScroll * scrollRatio * scrollRatio;
+        const ty = p.hy + p.dyScroll * scrollRatio * scrollRatio;
+
+        if (mouse.active) {
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < repulseRadius && dist > 0.1) {
+            const force = ((repulseRadius - dist) / repulseRadius) * 4.2;
+            p.vx += (dx / dist) * force;
+            p.vy += (dy / dist) * force;
+          }
         }
-        const px = p.x * canvas.width;
-        const py = p.y * canvas.height;
-        const radius = p.r * window.devicePixelRatio;
+
+        p.vx = (p.vx + (tx - p.x) * 0.14) * 0.78;
+        p.vy = (p.vy + (ty - p.y) * 0.14) * 0.78;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        const curAlpha = p.alpha * entranceProgress * fadeAlpha;
+        if (curAlpha <= 0.02) continue;
+
+        ctx.globalAlpha = curAlpha;
+        ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(px, py, radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.amber
-          ? `rgba(224, 109, 68, ${p.alpha * (0.55 + scrollFactor * 0.45)})`
-          : `rgba(244, 242, 238, ${p.alpha * 0.5})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
-    } else {
-      heroImg.style.transform = "";
-      heroImg.style.opacity = "1";
+      ctx.globalAlpha = 1;
     }
-    requestAnimationFrame(renderParticles);
-  };
-  requestAnimationFrame(renderParticles);
+    requestAnimationFrame(animatePortrait);
+  }
+  requestAnimationFrame(animatePortrait);
 });
