@@ -19,6 +19,7 @@ const PROJECTS = [
     ],
     tags: ["Python", "PyTorch", "YOLO26s", "ONNX Runtime", "LightGBM", "FastAPI", "SQLite"],
     repo: "https://github.com/madhuprasadr1/MINI-PROJECT-METRO-SARATHI",
+    overviewPdf: "assets/projects/metro/Metro-Sarathi-Project-Overview.pdf",
     media: [
       {
         type: "video",
@@ -503,7 +504,8 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
       <div class="card-actions">
         <button type="button" class="btn-pill btn-pill-accent btn-sm open-case-btn">Architecture &amp; Media &rarr;</button>
-        <div style="display:flex; gap:1rem; align-items:center;">
+        <div style="display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
+          ${proj.overviewPdf ? `<a href="${proj.overviewPdf}" target="_blank" rel="noopener noreferrer" class="link-underline">Project Overview &#8599;</a>` : ""}
           ${proj.extVideo ? `<a href="${proj.extVideo}" target="_blank" rel="noopener noreferrer" class="link-underline">YouTube Demo &#8599;</a>` : ""}
           <a href="${proj.repo}" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub &#8599;</a>
         </div>
@@ -562,6 +564,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const mOverview = document.getElementById("modal-overview");
   const mBullets = document.getElementById("modal-bullets");
   const mRepo = document.getElementById("modal-repo");
+  const mOverviewPdf = document.getElementById("modal-overview-pdf");
   const mExtVid = document.getElementById("modal-video-ext");
 
   let activeModalSlides = [];
@@ -585,6 +588,13 @@ document.addEventListener("DOMContentLoaded", () => {
     mTitle.textContent = proj.title;
     mOverview.textContent = proj.summary;
     mRepo.href = proj.repo;
+
+    if (proj.overviewPdf) {
+      mOverviewPdf.href = proj.overviewPdf;
+      mOverviewPdf.style.display = "inline-flex";
+    } else {
+      mOverviewPdf.style.display = "none";
+    }
 
     if (proj.extVideo) {
       mExtVid.href = proj.extVideo;

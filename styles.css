@@ -19,6 +19,7 @@
   --text-soft: #aba8a0;
 
   --font-main: "Times New Roman", Times, Georgia, serif;
+  --font-calligraphy: "Cormorant Garamond", "Times New Roman", Times, Georgia, serif;
   --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -135,16 +136,18 @@ video {
 }
 
 .brand-mark {
-  font-size: 1.5rem;
+  font-family: var(--font-calligraphy);
+  font-size: 1.72rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  font-style: italic;
+  letter-spacing: 0.01em;
   color: var(--text);
   white-space: nowrap;
 }
 
 .brand-mark span {
   font-style: italic;
-  font-weight: 400;
+  font-weight: 600;
   color: var(--accent);
 }
 
@@ -405,11 +408,12 @@ div[id] {
 .hero-name {
   position: relative;
   z-index: 6;
-  font-size: clamp(2.15rem, 6.2vw, 5.15rem);
+  font-family: var(--font-calligraphy);
+  font-size: clamp(2.85rem, 7.6vw, 6.2rem);
   font-weight: 700;
-  font-style: normal;
-  line-height: 1.04;
-  letter-spacing: 0.04em;
+  font-style: italic;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
   color: #d9531e;
   text-shadow: 0 12px 48px rgba(0, 0, 0, 0.85);
 }
@@ -1306,7 +1310,7 @@ body.no-motion .modal-slide {
     padding: 0.5rem 0.65rem 0.5rem 1.1rem;
   }
   .brand-mark {
-    font-size: 1.28rem;
+    font-size: 1.42rem;
   }
   .nav-links,
   .nav-cta-group .btn-pill {
@@ -1330,7 +1334,7 @@ body.no-motion .modal-slide {
     margin: 0.25rem auto -1.1rem;
   }
   .hero-name {
-    font-size: clamp(1.9rem, 7.6vw, 2.75rem);
+    font-size: clamp(2.35rem, 9.6vw, 3.35rem);
   }
   .hero-tagline {
     font-size: 1.02rem;
