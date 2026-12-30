@@ -464,14 +464,6 @@ div[id] {
   z-index: 5;
 }
 
-.scroll-cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  border-left: 2px solid var(--accent);
-  padding-left: 0.75rem;
-}
-
 /* Fixed Motion Toggle */
 .motion-toggle {
   position: fixed;
@@ -985,27 +977,9 @@ div[id] {
   flex-wrap: wrap;
 }
 
-.cert-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.28rem 0.72rem;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--text);
-  white-space: nowrap;
+.milestone-head-row .link-underline {
   flex-shrink: 0;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.cert-link:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #09090b;
+  font-size: 0.94rem;
 }
 
 .milestone-sub {
@@ -1053,7 +1027,7 @@ div[id] {
   font-weight: 600;
   margin-top: 0.2rem;
   word-break: break-word;
-  display: inline-block;
+  max-width: 100%;
 }
 
 .copy-chip {

@@ -106,13 +106,13 @@ const PROJECTS = [
     date: "Nov 2026",
     title: "Privacy Gateway AI — DPDP LLM Compliance Control Plane",
     summary:
-      "Eight-stage enterprise LLM PII compliance proxy (Detect → Mask → Verify → Forward → Inspect → Restore → Audit) combining Presidio/Indic NER, AES-256-GCM Redis token vaults, HMAC-SHA256 gates, and 6-role JWT/bcrypt RBAC.",
+      "Eight-stage enterprise LLM PII compliance proxy (Detect → Classify → Mask → Verify → Forward → Inspect → Restore → Audit) combining Presidio/Indic NER, AES-256-GCM Redis token vaults, HMAC-SHA256 gates, and 6-role JWT/bcrypt RBAC.",
     kpis: [
       { val: "8-Stage Pipe", lbl: "Zero raw-PII outbound egress" },
       { val: "AES<span>-</span>256<span>-</span>GCM", lbl: "Redis vault + 3 token formats" },
       { val: "6-Role RBAC", lbl: "Forged-token block + audit" }
     ],
-    tags: ["FastAPI", "React", "TypeScript", "PostgreSQL", "Redis", "Presidio", "Docker"],
+    tags: ["FastAPI", "React", "PostgreSQL", "Redis", "Presidio", "Docker"],
     repo: "https://github.com/madhuprasadr1/DPDP-Compliance-Generative-AI-Gateway",
     media: [
       {
@@ -130,7 +130,7 @@ const PROJECTS = [
       "Deterministic 8-stage pipeline integrating Presidio, spaCy NER, contextual Hinglish/Indic recognizers, and Verhoeff/Mod-36/PAN/Luhn checksum validators.",
       "Real AES-256-GCM Redis TTL vaulting supporting cryptographic random, typed sequential, and format-preserving placeholders.",
       "Fail-closed HMAC-SHA256 SecurityGate checking outbound text before routing to Gemini, OpenAI, or policy-gated local SLMs.",
-      "Built 4 React + TypeScript workspaces backed by PostgreSQL zero-raw-PII audit ledgers and role-based unmasking policies."
+      "Built 4 React workspaces backed by PostgreSQL zero-raw-PII audit ledgers and role-based unmasking policies."
     ]
   },
   {
