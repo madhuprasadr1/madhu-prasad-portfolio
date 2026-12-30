@@ -1,6 +1,6 @@
 /* ==========================================================================
    Madhu Prasad R — Times New Roman Obsidian Portfolio
-   Real-Time Canvas Halftone Dot-Matrix Portrait + Crossfade Galleries
+   Halftone Portrait + Crossfade Galleries & Case Study Modal
    ========================================================================== */
 
 const PROJECTS = [
@@ -277,7 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Scroll Progress + Active Nav Highlighting (using true document offsets)
   const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
-  const sections = ["work", "about", "stack", "education", "contact", "comments"].map((id) =>
+  const sections = ["work", "about", "stack", "education", "contact"].map((id) =>
     document.getElementById(id)
   );
 
@@ -691,135 +691,6 @@ document.addEventListener("DOMContentLoaded", () => {
       showToast("Ready to send to madhuprasadr1@gmail.com");
     }
   });
-
-  // Live Visitor Comment Wall (LocalStorage Persistence)
-  const COMMENT_KEY = "madhu_portfolio_comments_v1";
-  const commentForm = document.getElementById("comment-form");
-  const commentsList = document.getElementById("comments-list");
-  const commentCountEl = document.getElementById("comment-count");
-  const topicBtns = Array.from(document.querySelectorAll(".comment-cat-btn"));
-  let selectedTopic = "Feedback";
-
-  topicBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      topicBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      selectedTopic = btn.dataset.topic || "Feedback";
-    });
-  });
-
-  const loadComments = () => {
-    try {
-      const raw = localStorage.getItem(COMMENT_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  };
-
-  const saveComments = (list) => {
-    try {
-      localStorage.setItem(COMMENT_KEY, JSON.stringify(list));
-    } catch {
-      /* Ignore storage quota limits */
-    }
-  };
-
-  const renderComments = () => {
-    if (!commentsList || !commentCountEl) return;
-    const list = loadComments();
-    commentCountEl.textContent = `${list.length} COMMENT${list.length === 1 ? "" : "S"}`;
-    commentsList.innerHTML = "";
-
-    if (list.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "comment-empty";
-      empty.textContent = "No comments yet — be the first to leave a message or feedback.";
-      commentsList.appendChild(empty);
-      return;
-    }
-
-    list.forEach((item) => {
-      const card = document.createElement("article");
-      card.className = "comment-card";
-
-      const head = document.createElement("div");
-      head.className = "comment-card-head";
-
-      const who = document.createElement("div");
-      const nameEl = document.createElement("div");
-      nameEl.className = "comment-author";
-      nameEl.textContent = item.name;
-      who.appendChild(nameEl);
-
-      if (item.role) {
-        const roleEl = document.createElement("div");
-        roleEl.className = "comment-role";
-        roleEl.textContent = item.role;
-        who.appendChild(roleEl);
-      }
-
-      const topicPill = document.createElement("span");
-      topicPill.className = "tag";
-      topicPill.textContent = item.topic || "Feedback";
-
-      head.append(who, topicPill);
-
-      const bodyP = document.createElement("p");
-      bodyP.className = "comment-text";
-      bodyP.textContent = item.text;
-
-      const metaBar = document.createElement("div");
-      metaBar.className = "comment-meta-bar";
-
-      const dateEl = document.createElement("span");
-      dateEl.className = "editorial-label";
-      dateEl.style.fontSize = "0.78rem";
-      dateEl.textContent = item.date;
-
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "comment-del-btn";
-      delBtn.textContent = "Remove";
-      delBtn.addEventListener("click", () => {
-        const next = loadComments().filter((c) => c.id !== item.id);
-        saveComments(next);
-        renderComments();
-        showToast("Comment removed");
-      });
-
-      metaBar.append(dateEl, delBtn);
-      card.append(head, bodyP, metaBar);
-      commentsList.appendChild(card);
-    });
-  };
-
-  if (commentForm) {
-    renderComments();
-    commentForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("comment-name").value.trim();
-      const role = document.getElementById("comment-role").value.trim();
-      const text = document.getElementById("comment-body").value.trim();
-      if (!name || !text) return;
-
-      const entry = {
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        name,
-        role,
-        topic: selectedTopic,
-        text,
-        date: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
-      };
-
-      const next = [entry, ...loadComments()];
-      saveComments(next);
-      renderComments();
-      commentForm.reset();
-      showToast("Comment posted!");
-    });
-  }
 
   // Live IST Clock in Footer
   const clockEl = document.getElementById("ist-clock");

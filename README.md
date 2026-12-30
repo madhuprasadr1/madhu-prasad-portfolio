@@ -1,6 +1,6 @@
 # Madhu Prasad R — Portfolio Website
 
-Obsidian editorial portfolio for **Madhu Prasad R** (Pre-Final Year B.E. in AI & Machine Learning, BIET Davanagere — Open to Onsite Internships), configured for instant Vercel or GitHub Pages hosting.
+Obsidian editorial portfolio for **Madhu Prasad R** (Pre-Final Year B.E. in AI & Machine Learning, BIET Davanagere — Open to Onsite Internships), configured for static GitHub Pages hosting.
 
 ## Highlights
 - **Obsidian Halftone Identity:** Monochrome halftone + burnt-amber rim-lit portrait (`assets/hero-portrait-halftone.jpg`) displayed cleanly at native resolution with interactive `MOTION ON / OFF` toggle.
@@ -10,9 +10,9 @@ Obsidian editorial portfolio for **Madhu Prasad R** (Pre-Final Year B.E. in AI &
 
 ## Local Preview
 ```powershell
-python -m http.server 8080
+python -m http.server 8000 --bind 127.0.0.1
 ```
-Open `http://127.0.0.1:8080/`.
+Open `http://127.0.0.1:8000/`.
 
-## Deploy on Vercel
-Import `madhuprasadr1/madhu-prasad-portfolio` at `https://vercel.com/new` with default root settings (`Framework Preset: Other`, Build Command empty, Output Directory `.`).
+## Deploy on GitHub Pages
+Push to `main` on `madhuprasadr1/madhu-prasad-portfolio` and enable **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
