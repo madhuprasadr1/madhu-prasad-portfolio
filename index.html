@@ -371,23 +371,32 @@
 
           <div class="composer-box reveal">
             <span class="editorial-label accent" style="display:block; margin-bottom:1.15rem;">DIRECT MESSAGE COMPOSER</span>
-            <form id="contact-form">
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="598aeb4f-5d12-43d1-bacc-eba65f15a3c3" />
+              <input type="hidden" name="from_name" value="Madhu Prasad R Portfolio" />
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
               <div class="form-field">
                 <label for="sender-name" class="editorial-label">YOUR NAME / ORGANIZATION</label>
-                <input type="text" id="sender-name" placeholder="e.g. Rohan Kulkarni — Computer Vision Team" required />
+                <input type="text" id="sender-name" name="name" placeholder="e.g. Rohan Kulkarni — Computer Vision Team" required />
+              </div>
+              <div class="form-field">
+                <label for="sender-email" class="editorial-label">YOUR EMAIL (FOR REPLY)</label>
+                <input type="email" id="sender-email" name="email" placeholder="e.g. rohan@company.com" required />
               </div>
               <div class="form-field">
                 <label for="sender-subject" class="editorial-label">OPPORTUNITY / SUBJECT</label>
-                <input type="text" id="sender-subject" placeholder="Onsite AI/ML Internship Opportunity (Pre-Final Year)" required />
+                <input type="text" id="sender-subject" name="subject" placeholder="Onsite AI/ML Internship Opportunity (Pre-Final Year)" required />
               </div>
               <div class="form-field">
                 <label for="sender-body" class="editorial-label">MESSAGE</label>
-                <textarea id="sender-body" rows="4" placeholder="Share team details, onsite city, or interview timeline..." required></textarea>
+                <textarea id="sender-body" name="message" rows="4" placeholder="Share team details, onsite city, or interview timeline..." required></textarea>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center;">
-                <button type="submit" class="btn-pill btn-pill-accent">Open Email Draft &#8599;</button>
+                <button type="submit" id="contact-submit-btn" class="btn-pill btn-pill-accent">Send Message &rarr;</button>
                 <button type="button" id="copy-draft-btn" class="btn-pill">Copy Message Text</button>
+                <a href="mailto:madhuprasadr1@gmail.com" class="link-underline">Email app <span>&#8599;</span></a>
               </div>
+              <p id="form-status" class="editorial-label" style="margin-top:0.9rem; letter-spacing:0.06em;" aria-live="polite"></p>
             </form>
           </div>
         </div>

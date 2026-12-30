@@ -671,25 +671,69 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Direct Email Composer
+  // Direct Message Composer (Web3Forms AJAX + Clipboard Fallback)
   const contactForm = document.getElementById("contact-form");
+  const contactSubmitBtn = document.getElementById("contact-submit-btn");
   const copyDraftBtn = document.getElementById("copy-draft-btn");
+  const formStatus = document.getElementById("form-status");
 
-  const buildDraftText = () => ({
-    subject: document.getElementById("sender-subject").value.trim() || "Onsite AI/ML Internship Inquiry — Madhu Prasad R",
-    body: `Hi Madhu,\n\n${document.getElementById("sender-body").value.trim()}\n\nBest regards,\n${document.getElementById("sender-name").value.trim() || "Visitor"}`
-  });
+  const buildDraftText = () => {
+    const senderName = document.getElementById("sender-name").value.trim() || "Visitor";
+    const senderEmail = document.getElementById("sender-email").value.trim();
+    const replyLine = senderEmail ? `\nReply-To: ${senderEmail}` : "";
+    return {
+      subject: document.getElementById("sender-subject").value.trim() || "Onsite AI/ML Internship Inquiry — Madhu Prasad R",
+      body: `Hi Madhu,\n\n${document.getElementById("sender-body").value.trim()}\n\nBest regards,\n${senderName}${replyLine}`
+    };
+  };
 
-  contactForm.addEventListener("submit", (e) => {
+  contactForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const { subject, body: mailBody } = buildDraftText();
-    window.location.href = `mailto:madhuprasadr1@gmail.com?cc=madhuprasadrdvg4@gmail.com&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyMailSafe(mailBody))}`;
-    showToast("Opening email draft to madhuprasadr1@gmail.com");
-  });
+    if (!contactSubmitBtn) return;
 
-  function bodyMailSafe(s) {
-    return s || "";
-  }
+    const origLabel = contactSubmitBtn.textContent;
+    contactSubmitBtn.disabled = true;
+    contactSubmitBtn.textContent = "Sending...";
+    if (formStatus) {
+      formStatus.textContent = "";
+      formStatus.classList.remove("accent");
+    }
+
+    try {
+      const formData = new FormData(contactForm);
+      const payload = Object.fromEntries(formData.entries());
+      payload.botcheck = Boolean(formData.get("botcheck"));
+
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
+        contactForm.reset();
+        if (formStatus) {
+          formStatus.textContent = "MESSAGE DELIVERED TO MADHU'S INBOX.";
+          formStatus.classList.add("accent");
+        }
+        showToast("Message sent successfully!");
+      } else {
+        throw new Error(data.message || "Submission failed");
+      }
+    } catch {
+      if (formStatus) {
+        formStatus.textContent = "COULD NOT SEND ONLINE — USE COPY MESSAGE OR EMAIL APP.";
+      }
+      showToast("Send failed — try Email app or Copy Message");
+    } finally {
+      contactSubmitBtn.disabled = false;
+      contactSubmitBtn.textContent = origLabel;
+    }
+  });
 
   copyDraftBtn.addEventListener("click", async () => {
     const { subject, body: mailBody } = buildDraftText();
