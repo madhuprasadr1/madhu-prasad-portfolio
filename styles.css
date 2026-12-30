@@ -1,6 +1,6 @@
 /* ==========================================================================
    Madhu Prasad R — Obsidian & Terracotta Portfolio
-   100% Times New Roman · Adequately Sized High-Contrast Typography
+   Times New Roman Body + Cormorant Garamond Display Calligraphy
    Halftone Portrait Showcase & Responsive Mobile Polish
    ========================================================================== */
 
@@ -251,10 +251,14 @@ video {
   z-index: 200;
   background: rgba(7, 7, 8, 0.97);
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 1.85rem;
+  gap: clamp(1rem, 3.2vh, 1.85rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4.5rem 1.5rem 2.5rem;
 }
 
 .mobile-drawer.open {
@@ -262,8 +266,11 @@ video {
 }
 
 .mobile-drawer a {
-  font-size: 2.2rem;
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
   font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .mobile-drawer .close-drawer {
@@ -275,6 +282,9 @@ video {
   height: 48px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Shared Section Layout */
@@ -623,6 +633,7 @@ div[id] {
   opacity: 0;
   transform: scale(1.03);
   pointer-events: none;
+  isolation: isolate;
   transition:
     opacity 0.55s var(--ease-expo),
     transform 0.65s var(--ease-expo);
@@ -1126,7 +1137,10 @@ div[id] {
   width: 100%;
   max-width: 960px;
   max-height: 92vh;
+  max-height: 92dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background: #101014;
   border: 1px solid var(--border-strong);
   border-radius: 18px;
@@ -1150,13 +1164,16 @@ div[id] {
 }
 
 .modal-close {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: #15151a;
   color: var(--text);
-  font-size: 1.3rem;
+  font-size: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
@@ -1172,7 +1189,14 @@ div[id] {
   overflow: hidden;
   background: #070709;
   border: 1px solid var(--border);
-  margin-bottom: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.modal-caption {
+  font-size: 0.94rem;
+  color: var(--text-soft);
+  margin-bottom: 0.9rem;
+  line-height: 1.45;
 }
 
 .modal-slide {
@@ -1181,6 +1205,8 @@ div[id] {
   opacity: 0;
   transform: scale(1.025);
   pointer-events: none;
+  isolation: isolate;
+  background: #070709;
   transition: opacity 0.48s var(--ease-expo), transform 0.56s var(--ease-expo);
   display: flex;
   align-items: center;
@@ -1217,6 +1243,9 @@ div[id] {
   background: rgba(255, 255, 255, 0.03);
   font-size: 0.88rem;
   color: var(--text-muted);
+  text-align: left;
+  max-width: 100%;
+  min-height: 38px;
   transition: all 0.2s ease;
 }
 
@@ -1270,13 +1299,25 @@ div[id] {
   transform: translateY(0);
 }
 
-body.no-motion .reveal,
-body.no-motion .media-slide,
-body.no-motion .modal-slide {
+body.no-motion .reveal {
   transition: none !important;
   animation: none !important;
   transform: none !important;
   opacity: 1 !important;
+}
+
+body.no-motion .media-slide,
+body.no-motion .modal-slide,
+body.no-motion .modal-backdrop,
+body.no-motion .modal-panel,
+body.no-motion .scroll-progress {
+  transition: none !important;
+  animation: none !important;
+}
+
+body.no-motion .media-slide,
+body.no-motion .modal-slide {
+  transform: none !important;
 }
 
 /* ==========================================================================
@@ -1396,10 +1437,23 @@ body.no-motion .modal-slide {
   .card-actions .open-case-btn {
     width: 100%;
   }
+  .timeline-card,
+  .composer-box {
+    padding: 1.35rem;
+  }
   .contact-item {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.65rem;
+  }
+  .modal-panel {
+    padding: 1.1rem;
+    border-radius: 14px;
+  }
+  .toast {
+    bottom: 4.1rem;
+    max-width: calc(100vw - 1.5rem);
+    text-align: center;
   }
   .site-footer {
     padding-bottom: 4.8rem;
@@ -1409,5 +1463,54 @@ body.no-motion .modal-slide {
     bottom: 0.75rem;
     font-size: 0.74rem;
     padding: 0.4rem 0.72rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav-pill {
+    padding: 0.45rem 0.55rem 0.45rem 0.95rem;
+  }
+  .media-top-bar {
+    top: 0.5rem;
+    left: 0.5rem;
+    right: 0.5rem;
+  }
+  .media-badge,
+  .media-expand-btn {
+    font-size: 0.74rem;
+    padding: 0.26rem 0.6rem;
+  }
+  .carousel-controls {
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    gap: 0.45rem;
+  }
+  .carousel-caption-pill {
+    max-width: 42%;
+    font-size: 0.72rem;
+    padding: 0.26rem 0.5rem;
+  }
+  .carousel-nav {
+    gap: 0.28rem;
+  }
+  .carousel-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+  .carousel-dots {
+    padding: 0.24rem 0.4rem;
+    gap: 0.22rem;
+  }
+  .c-dot {
+    width: 6px;
+    height: 6px;
+  }
+  .c-dot.active {
+    width: 13px;
+  }
+  .modal-media-stage {
+    aspect-ratio: 16 / 10;
   }
 }

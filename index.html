@@ -14,6 +14,8 @@
   <meta name="twitter:title" content="Madhu Prasad R — AI & ML Engineer" />
   <meta name="twitter:description" content="Pre-final-year B.E. (AI & ML) undergraduate open to immediate onsite internships in Bengaluru." />
   <meta name="twitter:image" content="https://madhuprasadr1.github.io/madhu-prasad-portfolio/assets/hero-portrait-halftone.jpg" />
+  <meta name="theme-color" content="#070708" />
+  <link rel="canonical" href="https://madhuprasadr1.github.io/madhu-prasad-portfolio/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,7 +39,7 @@
       </div>
       <div class="nav-cta-group">
         <a href="#contact" class="btn-pill">Let's talk <span>&#8599;</span></a>
-        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">&#9776;</button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">&#9776;</button>
       </div>
     </nav>
   </header>
@@ -115,7 +117,7 @@
             </div>
             <p class="impact-desc">Quick to learn new stacks, debug end-to-end across backend and ML pipelines, and deliver under tight deadlines</p>
           </div>
-          <div class="impact-cell impact-footer-cell reveal">
+          <div class="impact-cell reveal">
             <span class="editorial-label">THE WORK.<br />FROM DATA TO DEPLOYMENT.</span>
             <a href="#work" class="link-underline" style="width:fit-content;">Browse all projects <span>&#8599;</span></a>
           </div>
@@ -139,10 +141,10 @@
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
-          <button class="filter-btn active" data-filter="all">All Projects (6)</button>
-          <button class="filter-btn" data-filter="cv">Computer Vision</button>
-          <button class="filter-btn" data-filter="forecast-cloud">Forecasting &amp; Cloud</button>
-          <button class="filter-btn" data-filter="genai-med">GenAI &amp; Healthcare</button>
+          <button type="button" role="tab" aria-selected="true" class="filter-btn active" data-filter="all">All Projects (6)</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="cv">Computer Vision</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="forecast-cloud">Forecasting &amp; Cloud</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="genai-med">GenAI &amp; Healthcare</button>
         </div>
 
         <div class="projects-grid" id="projects-grid"></div>
@@ -431,6 +433,7 @@
       </div>
 
       <div class="modal-media-stage" id="modal-media-stage"></div>
+      <p class="modal-caption" id="modal-caption"></p>
       <div class="modal-thumbs" id="modal-thumbs"></div>
 
       <p class="project-summary" id="modal-overview"></p>

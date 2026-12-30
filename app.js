@@ -268,6 +268,17 @@ document.addEventListener("DOMContentLoaded", () => {
     motionBtn.setAttribute("aria-pressed", String(motionEnabled));
     motionIcon.textContent = motionEnabled ? "❚❚" : "▶";
     motionLabel.textContent = motionEnabled ? "MOTION ON" : "MOTION OFF";
+
+    document.querySelectorAll(".media-slide video").forEach((vid) => {
+      vid.autoplay = motionEnabled;
+      const slide = vid.closest(".media-slide");
+      const card = vid.closest(".project-card");
+      if (!motionEnabled) {
+        vid.pause();
+      } else if (slide?.classList.contains("active") && !card?.classList.contains("hidden")) {
+        vid.play().catch(() => {});
+      }
+    });
   };
   syncMotionUI();
 
@@ -311,17 +322,33 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  const modal = document.getElementById("case-modal");
+  let lastFocusedEl = null;
+
   // Mobile Menu Drawer
   const menuToggle = document.getElementById("menu-toggle");
   const mobileDrawer = document.getElementById("mobile-drawer");
   const closeDrawer = document.getElementById("close-drawer");
-  const toggleDrawer = (open) => {
-    mobileDrawer.classList.toggle("open", open);
-    mobileDrawer.setAttribute("aria-hidden", String(!open));
+
+  const toggleDrawer = (open, restoreFocus = true) => {
+    const isOpen = Boolean(open);
+    if (isOpen) lastFocusedEl = document.activeElement;
+    mobileDrawer.classList.toggle("open", isOpen);
+    mobileDrawer.setAttribute("aria-hidden", String(!isOpen));
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    body.style.overflow = isOpen ? "hidden" : modal.classList.contains("open") ? "hidden" : "";
+    if (isOpen) {
+      closeDrawer.focus({ preventScroll: true });
+    } else {
+      if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus({ preventScroll: true });
+      }
+      lastFocusedEl = null;
+    }
   };
   menuToggle.addEventListener("click", () => toggleDrawer(true));
-  closeDrawer.addEventListener("click", () => toggleDrawer(false));
-  document.querySelectorAll(".drawer-link").forEach((l) => l.addEventListener("click", () => toggleDrawer(false)));
+  closeDrawer.addEventListener("click", () => toggleDrawer(false, true));
+  document.querySelectorAll(".drawer-link").forEach((l) => l.addEventListener("click", () => toggleDrawer(false, false)));
 
   // Helper: Slide Content
   const createSlideEl = (item, isActive, isModal = false) => {
@@ -337,12 +364,16 @@ document.addEventListener("DOMContentLoaded", () => {
       vid.playsInline = true;
       vid.preload = "metadata";
       vid.controls = isModal || false;
-      if (!isModal) vid.autoplay = true;
+      if (!isModal && motionEnabled) vid.autoplay = true;
       slide.appendChild(vid);
     } else if (item.type === "youtube") {
       if (isModal) {
         const iframe = document.createElement("iframe");
-        iframe.src = `https://www.youtube.com/embed/${item.youtubeId}?rel=0`;
+        const embedUrl = `https://www.youtube.com/embed/${item.youtubeId}?rel=0`;
+        iframe.src = embedUrl;
+        iframe.dataset.src = embedUrl;
+        iframe.title = item.caption;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
         iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
         iframe.allowFullscreen = true;
         slide.appendChild(iframe);
@@ -461,7 +492,7 @@ document.addEventListener("DOMContentLoaded", () => {
       dots[currentIdx].classList.add("active");
 
       const newVid = slides[currentIdx].querySelector("video");
-      if (newVid) newVid.play().catch(() => {});
+      if (newVid && motionEnabled) newVid.play().catch(() => {});
 
       capPill.textContent = proj.media[currentIdx].caption;
       syncBadge(currentIdx);
@@ -544,22 +575,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const projectCards = document.querySelectorAll(".project-card");
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("active"));
+      filterBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
       btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
       const filter = btn.dataset.filter;
       projectCards.forEach((card) => {
         const cats = (card.dataset.category || "").split(" ");
-        card.classList.toggle("hidden", !(filter === "all" || cats.includes(filter)));
+        const isHidden = !(filter === "all" || cats.includes(filter));
+        card.classList.toggle("hidden", isHidden);
+        card.querySelectorAll("video").forEach((v) => {
+          if (isHidden) {
+            v.pause();
+          } else if (motionEnabled && v.closest(".media-slide")?.classList.contains("active")) {
+            v.play().catch(() => {});
+          }
+        });
       });
+      revealVisibleNodes();
     });
   });
 
   // Case Study Modal
-  const modal = document.getElementById("case-modal");
   const modalClose = document.getElementById("modal-close");
   const mKicker = document.getElementById("modal-kicker");
   const mTitle = document.getElementById("modal-title");
   const mStage = document.getElementById("modal-media-stage");
+  const mCaption = document.getElementById("modal-caption");
   const mThumbs = document.getElementById("modal-thumbs");
   const mOverview = document.getElementById("modal-overview");
   const mBullets = document.getElementById("modal-bullets");
@@ -567,23 +611,32 @@ document.addEventListener("DOMContentLoaded", () => {
   const mOverviewPdf = document.getElementById("modal-overview-pdf");
   const mExtVid = document.getElementById("modal-video-ext");
 
+  let activeModalProj = null;
   let activeModalSlides = [];
   let activeModalIdx = 0;
 
   const setModalSlide = (idx) => {
     const btns = Array.from(mThumbs.children);
-    const oldVid = activeModalSlides[activeModalIdx]?.querySelector("video");
+    const oldSlide = activeModalSlides[activeModalIdx];
+    const oldVid = oldSlide?.querySelector("video");
     if (oldVid) oldVid.pause();
+    const oldIframe = oldSlide?.querySelector("iframe");
+    if (oldIframe && idx !== activeModalIdx) {
+      oldIframe.src = oldIframe.dataset.src || oldIframe.src;
+    }
 
     activeModalSlides.forEach((s, i) => s.classList.toggle("active", i === idx));
     btns.forEach((b, i) => b.classList.toggle("active", i === idx));
     activeModalIdx = idx;
+    if (mCaption) mCaption.textContent = activeModalProj?.media[idx]?.caption || "";
 
     const newVid = activeModalSlides[idx]?.querySelector("video");
     if (newVid) newVid.play().catch(() => {});
   };
 
   function openModal(proj, startIdx = 0) {
+    lastFocusedEl = document.activeElement;
+    activeModalProj = proj;
     mKicker.textContent = `${proj.badge} · ${proj.date}`;
     mTitle.textContent = proj.title;
     mOverview.textContent = proj.summary;
@@ -606,6 +659,7 @@ document.addEventListener("DOMContentLoaded", () => {
     mStage.innerHTML = "";
     mThumbs.innerHTML = "";
     activeModalIdx = startIdx;
+    if (mCaption) mCaption.textContent = proj.media[startIdx]?.caption || "";
     activeModalSlides = proj.media.map((m, idx) => {
       const slide = createSlideEl(m, idx === startIdx, true);
       mStage.appendChild(slide);
@@ -629,16 +683,23 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     body.style.overflow = "hidden";
+    modalClose.focus({ preventScroll: true });
     const activeVid = activeModalSlides[startIdx]?.querySelector("video");
     if (activeVid) activeVid.play().catch(() => {});
   }
 
   const closeModal = () => {
+    if (!modal.classList.contains("open")) return;
     mStage.querySelectorAll("video").forEach((v) => v.pause());
     mStage.querySelectorAll("iframe").forEach((f) => (f.src = ""));
+    activeModalProj = null;
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
     body.style.overflow = "";
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus({ preventScroll: true });
+      lastFocusedEl = null;
+    }
   };
 
   modalClose.addEventListener("click", closeModal);
@@ -646,7 +707,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target === modal) closeModal();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal();
+    if (e.key === "Escape") {
+      if (modal.classList.contains("open")) {
+        closeModal();
+      } else if (mobileDrawer.classList.contains("open")) {
+        toggleDrawer(false);
+      }
+    }
   });
 
   // Toast & Copy Chips
@@ -659,15 +726,35 @@ document.addEventListener("DOMContentLoaded", () => {
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
   };
 
+  const copyText = async (val) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(val);
+        return true;
+      } catch {
+        // Fallback below
+      }
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = val;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;opacity:0;";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  };
+
   document.querySelectorAll(".copy-chip").forEach((chip) => {
     chip.addEventListener("click", async () => {
       const val = chip.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(val);
-        showToast(`Copied: ${val}`);
-      } catch {
-        showToast(val);
-      }
+      const ok = await copyText(val);
+      showToast(ok ? `Copied: ${val}` : val);
     });
   });
 
@@ -738,12 +825,8 @@ document.addEventListener("DOMContentLoaded", () => {
   copyDraftBtn.addEventListener("click", async () => {
     const { subject, body: mailBody } = buildDraftText();
     const full = `To: madhuprasadr1@gmail.com, madhuprasadrdvg4@gmail.com\nSubject: ${subject}\n\n${mailBody}`;
-    try {
-      await navigator.clipboard.writeText(full);
-      showToast("Draft message copied to clipboard");
-    } catch {
-      showToast("Ready to send to madhuprasadr1@gmail.com");
-    }
+    const ok = await copyText(full);
+    showToast(ok ? "Draft message copied to clipboard" : "Ready to send to madhuprasadr1@gmail.com");
   });
 
   // Live IST Clock in Footer
